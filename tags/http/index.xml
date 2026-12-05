@@ -12,7 +12,7 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Wed, 22 Apr 2026 09:20:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 26 May 2026 09:20:00 +0800</lastBuildDate>
     
     
     <atom:link href="https://Houchenhao.github.io/tags/http/index.xml" rel="self" type="application/rss&#43;xml" />
@@ -24,7 +24,7 @@
     <item>
       <title>Curl 使用指南：从请求结构到 CTF 常用参数</title>
       <link>https://Houchenhao.github.io/post/curl%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</link>
-      <pubDate>Wed, 22 Apr 2026 09:20:00 &#43;0800</pubDate>
+      <pubDate>Tue, 26 May 2026 09:20:00 &#43;0800</pubDate>
       <author>3405944767@qq.com (Houchenhao)</author>
       <guid>https://Houchenhao.github.io/post/curl%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</guid>
       <description>
@@ -83,7 +83,7 @@ curl -I http://example.com        # 只显示响应头（HTTP Headers）
 curl -v http://example.com        # 显示完整通信过程（请求头+响应头+内容）
 </code></pre><p><strong>下载与输出</strong></p>
         
-        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+        <hr><p>本文2026-05-26首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-05-26</p>]]>
       </description>
       
         <category>工具实战</category>

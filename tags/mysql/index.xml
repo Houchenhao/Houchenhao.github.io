@@ -12,7 +12,7 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Wed, 22 Apr 2026 08:25:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 28 Apr 2026 08:25:00 +0800</lastBuildDate>
     
     
     <atom:link href="https://Houchenhao.github.io/tags/mysql/index.xml" rel="self" type="application/rss&#43;xml" />
@@ -24,7 +24,7 @@
     <item>
       <title>数据库基础与 SQL 注入原理</title>
       <link>https://Houchenhao.github.io/post/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%9F%BA%E7%A1%80%E4%B8%8Esql%E6%B3%A8%E5%85%A5%E5%8E%9F%E7%90%86/</link>
-      <pubDate>Wed, 22 Apr 2026 08:25:00 &#43;0800</pubDate>
+      <pubDate>Tue, 28 Apr 2026 08:25:00 &#43;0800</pubDate>
       <author>3405944767@qq.com (Houchenhao)</author>
       <guid>https://Houchenhao.github.io/post/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%9F%BA%E7%A1%80%E4%B8%8Esql%E6%B3%A8%E5%85%A5%E5%8E%9F%E7%90%86/</guid>
       <description>
@@ -86,7 +86,7 @@ D = Delete  (删) → 删除数据
 <li>
 <p><strong>存储：数据在硬盘上，是以扩展名为<code>.bson</code>的文件格式存在的。这是二进制格式，机器读写飞快，但你用记事本打开就会是一堆乱码。</strong></p>
         
-        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+        <hr><p>本文2026-04-28首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-28</p>]]>
       </description>
       
         <category>Web安全</category>

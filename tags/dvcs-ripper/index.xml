@@ -12,7 +12,7 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Wed, 22 Apr 2026 08:05:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 22 May 2026 08:05:00 +0800</lastBuildDate>
     
     
     <atom:link href="https://Houchenhao.github.io/tags/dvcs-ripper/index.xml" rel="self" type="application/rss&#43;xml" />
@@ -24,7 +24,7 @@
     <item>
       <title>源码泄露专题：Git / SVN / Hg 泄露原理与恢复利用</title>
       <link>https://Houchenhao.github.io/post/%E6%BA%90%E7%A0%81%E6%B3%84%E9%9C%B2%E4%B8%93%E9%A2%98-git-svn-hg/</link>
-      <pubDate>Wed, 22 Apr 2026 08:05:00 &#43;0800</pubDate>
+      <pubDate>Fri, 22 May 2026 08:05:00 &#43;0800</pubDate>
       <author>3405944767@qq.com (Houchenhao)</author>
       <guid>https://Houchenhao.github.io/post/%E6%BA%90%E7%A0%81%E6%B3%84%E9%9C%B2%E4%B8%93%E9%A2%98-git-svn-hg/</guid>
       <description>
@@ -82,7 +82,7 @@
 <p>当你运行 <code>hugo</code> 后，<code>public</code> 文件夹里不仅有你博客的 HTML、CSS 等文件，还会<strong>包含你之前已经初始化好的 <code>.git</code> 文件夹</strong>（因为 <code>public</code> 文件夹本身也是一个 Git 仓库）。</p>
 <p>而你执行的 <code>git add .</code>，这个 <code>.</code> 代表“当前目录下的所有内容”。它会无差别地把 <code>public</code> 文件夹里的所有东西——包括那个隐藏的 <code>.git</code> 文件夹本身——都加入 Git 的暂存区。</p>
         
-        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+        <hr><p>本文2026-05-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-05-22</p>]]>
       </description>
       
         <category>Web安全</category>

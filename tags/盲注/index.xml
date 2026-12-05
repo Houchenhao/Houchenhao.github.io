@@ -12,7 +12,7 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Wed, 22 Apr 2026 08:30:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 04 Jun 2026 08:30:00 +0800</lastBuildDate>
     
     
     <atom:link href="https://Houchenhao.github.io/tags/%E7%9B%B2%E6%B3%A8/index.xml" rel="self" type="application/rss&#43;xml" />
@@ -24,7 +24,7 @@
     <item>
       <title>SQL 注入实战：CTFhub 通关、SQLmap 与绕过技巧</title>
       <link>https://Houchenhao.github.io/post/sql%E6%B3%A8%E5%85%A5%E5%AE%9E%E6%88%98%E4%B8%8E%E7%BB%95%E8%BF%87%E6%8A%80%E5%B7%A7/</link>
-      <pubDate>Wed, 22 Apr 2026 08:30:00 &#43;0800</pubDate>
+      <pubDate>Thu, 04 Jun 2026 08:30:00 &#43;0800</pubDate>
       <author>3405944767@qq.com (Houchenhao)</author>
       <guid>https://Houchenhao.github.io/post/sql%E6%B3%A8%E5%85%A5%E5%AE%9E%E6%88%98%E4%B8%8E%E7%BB%95%E8%BF%87%E6%8A%80%E5%B7%A7/</guid>
       <description>
@@ -70,7 +70,7 @@ T这些选项可用于枚举后端数据库管理系统的信息、结构和数�
 -T TBL              指定表
 -C COL              指定字段</p>
         
-        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+        <hr><p>本文2026-06-04首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-06-04</p>]]>
       </description>
       
         <category>Web安全</category>

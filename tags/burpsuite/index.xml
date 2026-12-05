@@ -12,7 +12,7 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Wed, 22 Apr 2026 09:15:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 22 May 2026 09:15:00 +0800</lastBuildDate>
     
     
     <atom:link href="https://Houchenhao.github.io/tags/burpsuite/index.xml" rel="self" type="application/rss&#43;xml" />
@@ -24,7 +24,7 @@
     <item>
       <title>BurpSuite 代理配置与常见端口安全</title>
       <link>https://Houchenhao.github.io/post/burpsuite%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%B8%B8%E8%A7%81%E7%AB%AF%E5%8F%A3/</link>
-      <pubDate>Wed, 22 Apr 2026 09:15:00 &#43;0800</pubDate>
+      <pubDate>Fri, 22 May 2026 09:15:00 &#43;0800</pubDate>
       <author>3405944767@qq.com (Houchenhao)</author>
       <guid>https://Houchenhao.github.io/post/burpsuite%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%B8%B8%E8%A7%81%E7%AB%AF%E5%8F%A3/</guid>
       <description>
@@ -64,7 +64,7 @@ burp代理配置以及默认端口详情
 <p><strong>2. 系统全局代理</strong>
 在电脑的“网络和Internet设置”里，手动把 HTTP 和 HTTPS 代理都设为 <code>127.0.0.1:8080</code>。这个方法会让电脑上几乎所有支持代理的程序都走 Burp。</p>
         
-        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+        <hr><p>本文2026-05-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-05-22</p>]]>
       </description>
       
         <category>工具实战</category>
