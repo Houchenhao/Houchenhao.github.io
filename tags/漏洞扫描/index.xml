@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>漏洞扫描 on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 09:00:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>信息收集与漏洞扫描（nmap / masscan / Dirsearch）</title>
+      <link>https://Houchenhao.github.io/post/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86%E4%B8%8E%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F/</link>
+      <pubDate>Wed, 22 Apr 2026 09:00:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86%E4%B8%8E%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F/</guid>
+      <description>
+        <![CDATA[<h1>信息收集与漏洞扫描（nmap / masscan / Dirsearch）</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h2 id="漏洞扫描">
+<a class="header-anchor" href="#%e6%bc%8f%e6%b4%9e%e6%89%ab%e6%8f%8f"></a>
+漏洞扫描
+</h2><table>
+  <thead>
+      <tr>
+          <th style="text-align: left">步骤</th>
+          <th style="text-align: left">做什么</th>
+          <th style="text-align: center">技术</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">1</td>
+          <td style="text-align: left"><strong>主机发现</strong></td>
+          <td style="text-align: center">Ping扫描（找活的主机）</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2</td>
+          <td style="text-align: left"><strong>端口扫描</strong></td>
+          <td style="text-align: center">找开放端口</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">3</td>
+          <td style="text-align: left"><strong>服务识别</strong></td>
+          <td style="text-align: center">识别端口上跑的服务（如HTTP、SSH）</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4</td>
+          <td style="text-align: left"><strong>漏洞扫描</strong></td>
+          <td style="text-align: center">检测已知漏洞</td>
+      </tr>
+  </tbody>
+</table>
+<p><img src="/images/image-20260405211618310.png" alt="image-20260405211618310"></p>
+<p><img src="/images/image-20260405211854267.png" alt="image-20260405211854267"></p>
+<p><img src="/images/image-20260405212115500.png" alt="image-20260405212115500"></p>
+<p><img src="/images/image-20260405212155322.png" alt="image-20260405212155322"></p>
+<p><img src="/images/image-20260405213750038.png" alt="image-20260405213750038"></p>
+<p><img src="/images/image-20260405214044434.png" alt="image-20260405214044434"></p>
+<h1 id="信息收集">
+<a class="header-anchor" href="#%e4%bf%a1%e6%81%af%e6%94%b6%e9%9b%86"></a>
+信息收集
+</h1><p><img src="/images/image-20260407125947516.png" alt="image-20260407125947516"></p>
+<p><img src="/images/image-20260407130818935.png" alt="image-20260407130818935"></p>
+<p><img src="/images/image-20260407130927271.png" alt="image-20260407130927271"></p>
+<p><img src="/images/image-20260407132624669.png" alt="image-20260407132624669"></p>
+<p>massscan   nmap</p>
+<p><img src="/images/image-20260407133728493.png" alt="image-20260407133728493"></p>
+<p><img src="/images/image-20260407213736342.png" alt="image-20260407213736342"></p>
+<p><img src="/images/image-20260407214119424.png" alt="image-20260407214119424"></p>
+<h1 id="dirsearch">
+<a class="header-anchor" href="#dirsearch"></a>
+Dirsearch
+</h1><h3 id="-dirsearch-在你的场景下怎么用">
+<a class="header-anchor" href="#-dirsearch-%e5%9c%a8%e4%bd%a0%e7%9a%84%e5%9c%ba%e6%99%af%e4%b8%8b%e6%80%8e%e4%b9%88%e7%94%a8"></a>
+⚙️ <code>dirsearch</code> 在你的场景下怎么用？
+</h3><p>在你当前这个CTF题目里，<code>dirsearch</code>的核心思路就是把题目给的网址扫一遍，找出所有碰巧能直接访问到的敏感文件路径。</p>
+<p><strong>最直接的扫描命令</strong></p>
+<p>bash</p>
+<pre tabindex="0"><code>dirsearch -u http://challenge-801aa09cb1ad910e.sandbox.ctfhub.com:10800 -e php,swp,txt,bak
+</code></pre><ul>
+<li><code>-u</code> 后边跟上你要扫的完整网址。</li>
+<li><code>-e</code> 特别重要，它的作用是让<code>dirsearch</code>在“敲门”时，不仅要敲<code>/admin</code>，还要敲<code>/admin.php</code>、<code>/admin.swp</code>这些带后缀的文件。像<code>swp</code>这个后缀就是专门用来找Vim缓存文件的。</li>
+</ul>
+<p><strong>常用参数组合（速查表）</strong></p>
+<p>为了方便你在别的题目里使用，我把几个最常用的参数整理成了一张表：</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">参数</th>
+          <th style="text-align: left">功能</th>
+          <th style="text-align: left">使用场景举例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><code>-u [网址]</code></td>
+          <td style="text-align: left">指定要扫描的目标URL</td>
+          <td style="text-align: left">这是必填项，告诉它要去扫谁</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>-e [后缀]</code></td>
+          <td style="text-align: left">指定要扫描的文件后缀名</td>
+          <td style="text-align: left"><strong>关键功能</strong>！针对PHP站常用<code>-e php,txt,zip</code></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>-w [字典]</code></td>
+          <td style="text-align: left">使用你自定义的“敲门”列表</td>
+          <td style="text-align: left">当自带的字典不够用，你有更全的字典时</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>-r</code></td>
+          <td style="text-align: left">递归扫描</td>
+          <td style="text-align: left">发现一个目录后，继续深入往下扫</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>-x [状态码]</code></td>
+          <td style="text-align: left">忽略指定的HTTP状态码</td>
+          <td style="text-align: left">比如 <code>-x 404</code> 只给你看“敲门”成功的结果，眼前清净</td>
+      </tr>
+  </tbody>
+</table>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>Web安全</category>
+      
+    </item>
+    
+  </channel>
+</rss>

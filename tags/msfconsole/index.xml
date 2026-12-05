@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Msfconsole on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/msfconsole/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:55:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/msfconsole/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>Metasploit 入门：模块术语与攻击流程</title>
+      <link>https://Houchenhao.github.io/post/metasploit%E5%85%A5%E9%97%A8/</link>
+      <pubDate>Wed, 22 Apr 2026 08:55:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/metasploit%E5%85%A5%E9%97%A8/</guid>
+      <description>
+        <![CDATA[<h1>Metasploit 入门：模块术语与攻击流程</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="metasploit">
+<a class="header-anchor" href="#metasploit"></a>
+Metasploit
+</h1><p>一个漏洞框架，简称<strong>MSF</strong></p>
+<p>漏洞利用，后端渗透</p>
+<h4 id="专业术语">
+<a class="header-anchor" href="#%e4%b8%93%e4%b8%9a%e6%9c%af%e8%af%ad"></a>
+专业术语：
+</h4><p>exploit   exp武器</p>
+<p>payload 攻击载荷</p>
+<p>shellcode 拿权限，利用软件漏洞   本地和远程</p>
+<p>module 漏洞攻击辅助</p>
+<p>lisener 监听器</p>
+<p><img src="/images/image-20260406113628398.png" alt="image-20260406113628398"></p>
+<p>service postgresql start</p>
+<p>msfdb init</p>
+<p>msfconsole</p>
+<p>db_status</p>
+<p><strong>msfconsole的：</strong></p>
+<p>show wxploits   查看所有可用的渗透攻击程序代码</p>
+<p>show auxiliary  查看所有可用的辅助攻击工具</p>
+<p>show options  查看该模块所有可用选项</p>
+<p>show payloads 查看该模块适用的所有载荷代码</p>
+<p>show targets  查看该模块适用的攻击目标类型</p>
+<p>info</p>
+<p><strong>msfvenom的:</strong></p>
+<p>-p payload</p>
+<p>-e 编码方式</p>
+<p>-i 编码次数</p>
+<p>-b  在生成的程序中避免出现的值</p>
+<p>LOHOST,LPORT 监听上线的主机IP和端口</p>
+<p>-f exe 生成EXE格式</p>
+<p><img src="/images/image-20260406120806711.png" alt="image-20260406120806711"></p>
+<p><img src="/images/image-20260406120936955.png" alt="image-20260406120936955"></p>
+<p>MSF：</p>
+<p><code>msfconsole</code>和<code>msfvenom</code>是Metasploit框架中的两个核心组件，一个用于交互式攻击指挥，另一个用于生成恶意载荷。</p>
+<p>具体区别如下：</p>
+<h3 id="-msfconsole主控台">
+<a class="header-anchor" href="#-msfconsole%e4%b8%bb%e6%8e%a7%e5%8f%b0"></a>
+📡 msfconsole：主控台
+</h3><p><code>msfconsole</code>是Metasploit框架最主要的<strong>命令行接口</strong>。你可以把它理解为整个渗透测试操作的中心控制平台。</p>
+<ul>
+<li><strong>核心功能</strong>：在这里输入各种命令来启动攻击模块（Exploit）、管理攻击载荷（Payload）、建立监听器、以及控制已经攻陷的目标主机（通过Meterpreter会话）。</li>
+<li><strong>工作方式</strong>：提供一个交互式环境，让你能够搜索并使用Metasploit框架内数以千计的模块（如漏洞利用、扫描器等），并对这些模块进行详细的参数配置。</li>
+</ul>
+<h3 id="-msfvenom载荷生成器">
+<a class="header-anchor" href="#-msfvenom%e8%bd%bd%e8%8d%b7%e7%94%9f%e6%88%90%e5%99%a8"></a>
+🧬 msfvenom：载荷生成器
+</h3><p><code>msfvenom</code>是一个<strong>独立的命令行工具</strong>，专门用于生成和编码攻击载荷。它由旧版工具<code>msfpayload</code>和<code>msfencode</code>合并而来。</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>工具实战</category>
+      
+    </item>
+    
+  </channel>
+</rss>

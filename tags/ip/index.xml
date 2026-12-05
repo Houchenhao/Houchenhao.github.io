@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>IP on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/ip/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:40:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/ip/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>网络基础：HTTPS 加密流程与 IP 地址分类</title>
+      <link>https://Houchenhao.github.io/post/%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80-http%E4%B8%8Eip/</link>
+      <pubDate>Wed, 22 Apr 2026 08:40:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80-http%E4%B8%8Eip/</guid>
+      <description>
+        <![CDATA[<h1>网络基础：HTTPS 加密流程与 IP 地址分类</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h2 id="https协议http">
+<a class="header-anchor" href="#https%e5%8d%8f%e8%ae%aehttp"></a>
+https协议/http
+</h2><p>实际就是一个公钥密码体制和私钥密码体制以及CA配合的过程，我们所有的社交软件聊天也是这样的</p>
+<ol>
+<li><strong>CA验证</strong>：服务器发送数字证书，浏览器用内置CA公钥验证签名，确保证书里的公钥是真的、没被篡改。</li>
+<li><strong>非对称加密传密钥</strong>：浏览器生成对称密钥，用证书里的服务器公钥加密后传给服务器，服务器用私钥解密，安全协商出共同密钥。</li>
+<li><strong>对称加密传数据</strong>：之后所有网页数据都用这个对称密钥加密传输，保证效率的同时防止窃听和篡改。</li>
+</ol>
+<h2 id="ip">
+<a class="header-anchor" href="#ip"></a>
+IP
+</h2><h4 id="私有地址">
+<a class="header-anchor" href="#%e7%a7%81%e6%9c%89%e5%9c%b0%e5%9d%80"></a>
+私有地址：
+</h4><p>A类： 10.0.0.0 到 10.255.255.255</p>
+<p>B类： 172.16.0.0 到 172.31.255.255</p>
+<p>C类： 192.168.0.0 到 192.168.255.255</p>
+<h4 id="分类别">
+<a class="header-anchor" href="#%e5%88%86%e7%b1%bb%e5%88%ab"></a>
+分类别：
+</h4><p>A类： 1.0.0.0 到 126.255.255.255。其中127.0.0.0段被保留做回环地址（通常指127.0.0.1），不用于公网分配。</p>
+<p>B类： 128.0.0.0 到 191.255.255.255。</p>
+<p>C类： 192.0.0.0 到 223.255.255.255。（这就是你提到的“192段到223段”）</p>
+<p>D类： 224.0.0.0 到 239.255.255.255。</p>
+<p>掩码写成二进制，连续的1代表网络位，连续的0代表主机位。例如，一个255.255.255.0（/24）的掩码，前24位是1，意味着前3段（如192.168.1）是网段，最后一段（.x）是主机号。</p>
+<p><strong>可用的主机数 = 2^（主机位的位数） - 2</strong></p>
+<p>计算网络地址用逻辑与         异或是相同为0   不同为1</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>计算机基础</category>
+      
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>操作系统 on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/categories/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:50:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/categories/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>Windows 常用网络命令</title>
+      <link>https://Houchenhao.github.io/post/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4/</link>
+      <pubDate>Wed, 22 Apr 2026 08:50:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4/</guid>
+      <description>
+        <![CDATA[<h1>Windows 常用网络命令</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="windows指令">
+<a class="header-anchor" href="#windows%e6%8c%87%e4%bb%a4"></a>
+windows指令
+</h1><p><strong>msinfo32</strong>   查看BIOS版本，主板型号，已安装驱动列表</p>
+<p><strong>dxdiag</strong>   运行 <code>dxdiag</code> → “显示”选项卡查看显存大小、驱动日期；运行 3D 加速测试</p>
+<p>wmic   wmic cpu get name → 显示 CPU 型号
+wmic diskdrive get serialnumber → 获取硬盘序列号</p>
+<p><strong>systeminfo</strong>   显示 OS 版本、安装补丁、网卡配置等</p>
+<p>示例：命令行输入 systeminfo | find &ldquo;系统启动时间&rdquo; → 查看本次开机时长</p>
+<p><strong>ipconfig</strong>   ipconfig /all → 显示所有网卡的 MAC 地址、DHCP 状态</p>
+<p>ipconfig /release + ipconfig /renew → 手动释放并重新获取 IP（适用于 DHCP 网络）</p>
+<p>ipconfig /flushdns → 清空 DNS 缓存，解决网页解析错误</p>
+<h6 id="ping---网络连通性与延迟测试">
+<a class="header-anchor" href="#ping---%e7%bd%91%e7%bb%9c%e8%bf%9e%e9%80%9a%e6%80%a7%e4%b8%8e%e5%bb%b6%e8%bf%9f%e6%b5%8b%e8%af%95"></a>
+<code>ping</code> - 网络连通性与延迟测试
+</h6><p>示例：<code>ping -t baidu.com</code> → 持续 ping 直到手动停止（Ctrl+C），用于观察丢包率
+<code>ping -n 20 -l 1400 192.168.1.1</code> → 发送 20 个 1400 字节包到网关，测试大包传输</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>操作系统</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>Linux 命令学习笔记</title>
+      <link>https://Houchenhao.github.io/post/linux%E5%91%BD%E4%BB%A4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</link>
+      <pubDate>Wed, 22 Apr 2026 08:45:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/linux%E5%91%BD%E4%BB%A4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</guid>
+      <description>
+        <![CDATA[<h1>Linux 命令学习笔记</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h2 id="linux指令">
+<a class="header-anchor" href="#linux%e6%8c%87%e4%bb%a4"></a>
+Linux指令
+</h2><p><strong>ls   列目录     ls -l     列目录和文件属性   d表示目录   -表示普通文件    ls -a  列隐藏文件   ls -la   所有隐藏属性   ll进文件</strong></p>
+<p><strong>rwx   read write execute 读写执行    用户   组</strong></p>
+<p><strong>cd 进目录       cd ..     cd -</strong></p>
+<p><strong>pwd  路径打印</strong></p>
+<p><strong>cat    首字母＋Tab</strong></p>
+<p><strong>head  看头   tail  看尾     &ndash;lines=        q  退出    less    more    也是看</strong></p>
+<p><strong>ESc+:q!</strong></p>
+<p><strong>nano    修改文件</strong></p>
+<p><strong>vim   按i可以开始修改   wq   写完之后退出</strong></p>
+<p><strong>file  +文件名</strong></p>
+<p><strong>where  +文件</strong></p>
+<p><strong>echo  是打印</strong></p>
+<p><strong>h=&ldquo;hello&rdquo;   echo $h</strong></p>
+<p><strong>${h}</strong></p>
+<p><strong>mv 文件名 新文件名    改名</strong></p>
+<p><strong>for ff in week??</strong></p>
+<p><strong>do</strong></p>
+<p><strong>echo $ff</strong></p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>操作系统</category>
+      
+    </item>
+    
+  </channel>
+</rss>

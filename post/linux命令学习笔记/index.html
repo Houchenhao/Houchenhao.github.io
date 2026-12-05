@@ -1,0 +1,989 @@
+<!doctype html>
+<html
+  lang="zh-cn" 
+  data-theme-mode="auto"
+  >
+  <head><meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, shrink-to-fit=no"
+/><title>
+  Linux 命令学习笔记 | Houchenhao
+</title>
+<meta name="description" content="我是网络安全小登，欢迎大家来到我的博客"/><script>
+  window.siteConfig = JSON.parse("{\"anchor_icon\":null,\"base\":\"https://Houchenhao.github.io/\",\"clipboard\":{\"copyright\":{\"count\":50,\"enable\":false,\"license_type\":\"by-nc-sa\"},\"fail\":{\"en\":\"Copy failed (ﾟ⊿ﾟ)ﾂ\",\"ja\":\"コピー失敗 (ﾟ⊿ﾟ)ﾂ\",\"pt-br\":\"Falha ao copiar (ﾟ⊿ﾟ)ﾂ\",\"zh-cn\":\"复制失败 (ﾟ⊿ﾟ)ﾂ\",\"zh-tw\":\"複製失敗 (ﾟ⊿ﾟ)ﾂ\"},\"success\":{\"en\":\"Copy successfully (*^▽^*)\",\"ja\":\"コピー成功 (*^▽^*)\",\"pt-br\":\"Copiado com sucesso (*^▽^*)\",\"zh-cn\":\"复制成功 (*^▽^*)\",\"zh-tw\":\"複製成功 (*^▽^*)\"}},\"code_block\":{\"expand\":true},\"icon_font\":\"4552607_a0oqhord1y\",\"outdate\":{\"daysago\":180,\"enable\":false,\"message\":{\"en\":\"This article was last updated on {time}. Please note that the content may no longer be applicable.\",\"ja\":\"この記事は最終更新日：{time}。記載内容が現在有効でない可能性がありますのでご注意ください。\",\"pt-br\":\"Este artigo foi atualizado pela última vez em {time}. Observe que o conteúdo pode não ser mais aplicável.\",\"zh-cn\":\"本文最后更新于 {time}，请注意文中内容可能已不适用。\",\"zh-tw\":\"本文最後更新於 {time}，請注意文中內容可能已不適用。\"}}}");
+  
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload"
+  as="style"
+  href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7cNoto%20Serif%20SC:400,400italic,700,700italic&amp;display=swap"
+/>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7cNoto%20Serif%20SC:400,400italic,700,700italic&amp;display=swap"
+  media="print"
+  onload="this.media='all'"
+/>
+<link
+    rel="preload"
+    href="//at.alicdn.com/t/c/font_4552607_a0oqhord1y.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin="anonymous"
+  /><link rel="stylesheet" href="/css/loader.min.ac746e154f756f8220326eeb52a719f142ab038be5a8ddf30ea5ef15ef2356ea.css" /><meta property="og:type" content="website" />
+  <meta property="og:title" content="Linux 命令学习笔记 | Houchenhao" />
+  <meta
+    property="og:description"
+    content="我是网络安全小登，欢迎大家来到我的博客"
+  />
+  <meta property="og:url" content="https://Houchenhao.github.io/post/linux%E5%91%BD%E4%BB%A4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" />
+  <meta
+    property="og:site_name"
+    content="我的个人博客"
+  />
+  <meta property="og:image" content="https://Houchenhao.github.io/images/banner.jpg" />
+  <meta property="article:author" content="Houchenhao" />
+  <meta property="article:published_time" content="2026-04-22T08:45:00&#43;08:00" />
+  <meta property="article:modified_time" content="2026-04-22T08:45:00&#43;08:00" /><meta property="article:tag" content="Linux, 命令, 权限, 进程" /><meta name="twitter:card" content="summary" /><meta name="twitter:image" content="https://Houchenhao.github.io/images/banner.jpg" />
+<link rel="shortcut icon" href="/favicon.ico"><link rel="stylesheet" href="/css/main.min.97aa948a2dd370a40a0c52ce12da2f6f76a5ad8cf1e9e074c17bc7fa689e07eb.css" /><link
+    rel="preload"
+    as="style"
+    href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css"
+    integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous"
+    onload="this.onload=null;this.rel='stylesheet'"
+  /><link
+    rel="preload"
+    as="style"
+    href="https://npm.webcache.cn/katex@0.16.24/dist/katex.min.css"
+    integrity="sha384-tTgKLjMYmJr94v8qu2PE5MUGSMbyN2xiH266JUB3gpm8vnnJywd1dWSOEfrFz&#43;YI" crossorigin="anonymous"
+    onload="this.onload=null;this.rel='stylesheet'"
+  /><script
+    src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js"
+    
+    
+    
+    
+    integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script><link
+    rel="stylesheet"
+    href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css"
+    integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous"/></head>
+  <body><div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate"><svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+          M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg></div><div class="loading-word">加载中...</div>
+    </div>
+  </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script><div id="copy-tooltip"></div>
+<div id="lang-tooltip">
+本文章没有找到对应的语言版本
+</div>
+<div id="heatmap-tooltip"></div><div id="container">
+      <div id="wrap"><div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation"><a class="main-nav-link-wrap" href="/"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="home icon" class="" style="height: 1em;"></div><span class="main-nav-link">首页</span>
+      </a><a class="main-nav-link-wrap" href="/archives"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="archives icon" class="" style="height: 1em;"></div><span class="main-nav-link">归档</span>
+      </a><a class="main-nav-link-wrap" href="/about"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="about icon" class="" style="height: 1em;"></div><span class="main-nav-link">关于</span>
+      </a><a class="main-nav-link-wrap" href="/friend"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="friend icon" class="" style="height: 1em;"></div><span class="main-nav-link">友链</span>
+      </a><a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation"></nav></div>
+<header id="header" aria-label="Site header"><picture></picture><img  fetchpriority="high" src="/images/banner.jpg" alt="Linux 命令学习笔记"><div id="header-outer">
+    <div id="header-title"><span id="logo">
+            <h1 data-aos="slide-up">Linux 命令学习笔记</h1>
+          </span><h2 id="subtitle-wrap" data-aos="slide-down"></h2></div>
+  </div>
+</header><div id="content"
+          aria-label="Page content"
+          
+          class="sidebar-right"  ><aside id="sidebar" aria-label="Sidebar"><div class="sidebar-wrapper-container sticky"><div class="sidebar-wrapper">
+    <div
+      class="sidebar-wrap"
+      data-aos="fade-up"
+    ><div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class">
+  <nav id="TableOfContents">
+  <ul>
+    <li><a href="#linux指令">Linux指令</a></li>
+  </ul>
+
+  <ul>
+    <li>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+</div></div>
+          <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img
+    data-src="/avatar/avatar.jpg"
+    data-sizes="auto"
+    alt="Houchenhao"
+    class="lazyload"
+  />
+  <div class="sidebar-author-name">Houchenhao</div>
+  <div class="sidebar-description">我是网络安全小登，欢迎大家来到我的博客</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div><div class="sidebar-state-number">19</div>
+  </div>
+  <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
+    <div>分类</div>
+    <div class="sidebar-state-number">
+      8
+    </div>
+  </a>
+  <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
+    <div>标签</div>
+    <div class="sidebar-state-number">57</div>
+  </a>
+</div>
+<div class="sidebar-social" ><div class="icon-email sidebar-social-icon">
+        <a
+          href="mailto:3405944767@qq.com"
+          itemprop="url"
+          target="_blank"
+          aria-label="email"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div><div class="icon-github sidebar-social-icon">
+        <a
+          href="https://github.com/Houchenhao"
+          itemprop="url"
+          target="_blank"
+          aria-label="github"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/"
+        aria-label="首页"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="home icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">首页</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/archives"
+        aria-label="归档"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="archives icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">归档</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/about"
+        aria-label="关于"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="about icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">关于</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/friend"
+        aria-label="友链"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="friend icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">友链</div>
+    </div></div></div><div class="sidebar-btn-wrapper" style="position:static">
+            <div class="sidebar-toc-btn current"></div>
+            <div class="sidebar-common-btn"></div>
+          </div></div>
+  </div><div class="sidebar-widget"></div></div></aside>
+<section id="main" aria-label="Main content"><article
+  class="h-entry article"
+  itemscope
+  itemtype="https://schema.org/BlogPosting"
+>
+  <div
+    class="article-inner"
+    data-aos="fade-up"
+  >
+    <div class="article-meta"><div class="article-date">
+  <span
+    class="article-date-link icon-calendar"
+    data-aos="zoom-in"
+  >
+    <time datetime="2026-04-22 08:45:00 &#43;0800 CST" itemprop="datePublished"
+      >2026-04-22</time
+    >
+    <time style="display: none;" id="post-update-time"
+      >2026-04-22</time
+    >
+  </span></div>
+</div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><h2 id="linux指令">
+<a class="header-anchor" href="#linux%e6%8c%87%e4%bb%a4"></a>
+Linux指令
+</h2><p><strong>ls   列目录     ls -l     列目录和文件属性   d表示目录   -表示普通文件    ls -a  列隐藏文件   ls -la   所有隐藏属性   ll进文件</strong></p>
+<p><strong>rwx   read write execute 读写执行    用户   组</strong></p>
+<p><strong>cd 进目录       cd ..     cd -</strong></p>
+<p><strong>pwd  路径打印</strong></p>
+<p><strong>cat    首字母＋Tab</strong></p>
+<p><strong>head  看头   tail  看尾     &ndash;lines=        q  退出    less    more    也是看</strong></p>
+<p><strong>ESc+:q!</strong></p>
+<p><strong>nano    修改文件</strong></p>
+<p><strong>vim   按i可以开始修改   wq   写完之后退出</strong></p>
+<p><strong>file  +文件名</strong></p>
+<p><strong>where  +文件</strong></p>
+<p><strong>echo  是打印</strong></p>
+<p><strong>h=&ldquo;hello&rdquo;   echo $h</strong></p>
+<p><strong>${h}</strong></p>
+<p><strong>mv 文件名 新文件名    改名</strong></p>
+<p><strong>for ff in week??</strong></p>
+<p><strong>do</strong></p>
+<p><strong>echo $ff</strong></p>
+<p><strong>done</strong></p>
+<p><strong>do</strong></p>
+<p><strong>mv   文件名   zifuchuan{ff#zifuchuan}</strong></p>
+<h1 id="linux指令学习">
+<a class="header-anchor" href="#linux%e6%8c%87%e4%bb%a4%e5%ad%a6%e4%b9%a0"></a>
+linux指令学习
+</h1><p>linux以比较低的配置更好的运行</p>
+<p>基于linux内核   出现了 Debian Federa SUSE 等发行家族</p>
+<h4 id="linux中一切皆文件-目录文件">
+<a class="header-anchor" href="#linux%e4%b8%ad%e4%b8%80%e5%88%87%e7%9a%86%e6%96%87%e4%bb%b6-%e7%9b%ae%e5%bd%95%e6%96%87%e4%bb%b6"></a>
+linux中一切皆文件 目录文件
+</h4><p>/root 管理员主目录</p>
+<p>/bin 经常使用命令，二进核心文件</p>
+<p>/boot 存启动时的核心文件  链接文件隐藏文件等等</p>
+<p>/dev 设备，web设备，访问设备</p>
+<p>/etc 系统管理配置，子目录</p>
+<p>/home  用户目录</p>
+<p>/var 修改和扩充的东西</p>
+<p>/lib 动态链接共享库，所有文件都会用共享库</p>
+<p>/usr  用户应用程序和文件</p>
+<p>/media 设备，U盘光驱，所挂的地方</p>
+<p>linux远程登陆  :  Xshell   secureCRT</p>
+<p>链接方法:点+，ssh2，IP地址，双击即可</p>
+<p>sevice network restart 重启系统   选项会话关声音</p>
+<p>clear 清屏</p>
+<p>文件处理命令:</p>
+<p>ls -l   列表展示文件</p>
+<p>ls -a显示说有文件和隐藏文件</p>
+<p>ls -h按字节形式展示文件</p>
+<p>ls /bin    ls+目录</p>
+<p>mkdir 创建文件</p>
+<p>cd 加路径  进入某路径</p>
+<p>mkdir 1/2/3/4 -p   创建多个路径</p>
+<p>pwd查看当前目录</p>
+<p>touch 创建一个文件</p>
+<p>vim 创建并编辑    上下左右移动 esc加冒号加斜杠 查找  按a和A上下查找</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">操作</th>
+          <th style="text-align: left">命令（命令模式下）</th>
+          <th style="text-align: left">说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong>进入编辑</strong></td>
+          <td style="text-align: left"><code>i</code></td>
+          <td style="text-align: left">在光标前插入</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>a</code></td>
+          <td style="text-align: left">在光标后插入</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>o</code></td>
+          <td style="text-align: left">在下一行另起一行插入</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>I</code> / <code>A</code></td>
+          <td style="text-align: left">在行首/行尾插入</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>删除</strong></td>
+          <td style="text-align: left"><code>x</code></td>
+          <td style="text-align: left">删除光标处的字符</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>dd</code></td>
+          <td style="text-align: left">删除整行</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>dw</code></td>
+          <td style="text-align: left">删除光标到单词末尾</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>d$</code> / <code>d0</code></td>
+          <td style="text-align: left">删除到行尾/行首</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>复制粘贴</strong></td>
+          <td style="text-align: left"><code>yy</code></td>
+          <td style="text-align: left">复制整行</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>yw</code></td>
+          <td style="text-align: left">复制单词</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>p</code></td>
+          <td style="text-align: left">在光标后粘贴</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>P</code></td>
+          <td style="text-align: left">在光标前粘贴</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>查找</strong></td>
+          <td style="text-align: left"><code>/关键词</code></td>
+          <td style="text-align: left">向下搜索，按 <code>n</code> 跳转下一个</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>?关键词</code></td>
+          <td style="text-align: left">向上搜索</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>撤销重做</strong></td>
+          <td style="text-align: left"><code>u</code></td>
+          <td style="text-align: left">撤销上一步</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><code>Ctrl + r</code></td>
+          <td style="text-align: left">重做（恢复撤销）</td>
+      </tr>
+  </tbody>
+</table>
+<p>esc 输入冒号 按wq保存并退出  q直接退出</p>
+<p>cat 加文件名  正序读取  tac  倒叙读取</p>
+<p>cat -n 加行号查看文件</p>
+<p>more 加文件名  一页一页读   按回车键逐渐展示</p>
+<p>less命令  显示的少  一点一点显示</p>
+<p>head -加数字   查看前几行的内容</p>
+<p>tail -加数字  读取末尾多少行内容</p>
+<p>cp 第一个目录下的文件 第二个目录  复制</p>
+<p>find 加目录  查看当前目录下的文件</p>
+<p>mv  是剪切文件</p>
+<p>mv 第一个文件名 第二个文件名   更名</p>
+<p>rm 加文件  用来删除文件</p>
+<p>rm -f 直接删除不询问</p>
+<p>rm -rf 加目录  直接把目录下所有文件</p>
+<p>rm -rf /*  删库跑路  全删</p>
+<h4 id="文件搜索命令">
+<a class="header-anchor" href="#%e6%96%87%e4%bb%b6%e6%90%9c%e7%b4%a2%e5%91%bd%e4%bb%a4"></a>
+文件搜索命令
+</h4><p>find&lt;搜索范围&gt;&lt;匹配条件&gt;</p>
+<p>find -name 按文件名搜索    find -name &ldquo;*.txt&quot;查看所有该文件名后缀的文件</p>
+<p>find . -name &ldquo;*.txt&rdquo;  查看当前目录所有后缀为txt的</p>
+<p>../  上一级目录</p>
+<p>find -amin-n 在过去n分钟被读过的文件</p>
+<p>find -atime -n 在过去n天内被读过的文件</p>
+<p>find -anewer file 比这个文件更晚读过的文件</p>
+<p>find -cmin -n 过去n分钟被修改过的文件</p>
+<p>find -ctime -n  &hellip;&hellip;&hellip;.</p>
+<p>find -cnewer -n &hellip;&hellip;&hellip;.</p>
+<p>find -type f  文件 类型查找   d 目录查找  l 链接查找</p>
+<p>find加范围加条件   find /bin -type l</p>
+<p>find / -type f -size 0 -exec ls -l</p>
+<h4 id="权限管理命令">
+<a class="header-anchor" href="#%e6%9d%83%e9%99%90%e7%ae%a1%e7%90%86%e5%91%bd%e4%bb%a4"></a>
+权限管理命令
+</h4><p>chmod</p>
+<p>先用ls -l 查看权限</p>
+<p>-是文件   d是目录 b是快文件 c 是字符文件</p>
+<p>所有者用户权限 -当前组用户权限 -其他用户权限</p>
+<p>rwx  读写执行</p>
+<p>chmod +或者-权限 文件/文件夹/目录</p>
+<p>chmod -R u+或者-权限 文件/文件夹/目录   管理所有者的</p>
+<p>g 是管理用户组的  o 是管理其他用户的</p>
+<p>chmod -R +777  文件/文件夹/文件目录</p>
+<p>rwx=111=4+2+1</p>
+<p>r-x=101=4+0+1=5</p>
+<p>rw-=110=4+2+0=6</p>
+<p>r&ndash;=100=4+0+0=4</p>
+<h4 id="压缩解压命令">
+<a class="header-anchor" href="#%e5%8e%8b%e7%bc%a9%e8%a7%a3%e5%8e%8b%e5%91%bd%e4%bb%a4"></a>
+压缩解压命令
+</h4><p>gzip 文件     压缩文件</p>
+<p>gzip -d 文件   解压文件不保留源文件</p>
+<p>zip -r 文件 目录 然后删除源文件再解压压缩包</p>
+<p>unzip 压缩文件</p>
+<p>tar -zcf 压缩后取得文件名 被压缩目录   压缩</p>
+<p>tar -zxvf 压缩包文件名    解压</p>
+<p>-f 指定文件名      -v  显示详情信息  -z打包同时压缩   解包同时解压</p>
+<h4 id="网络命令">
+<a class="header-anchor" href="#%e7%bd%91%e7%bb%9c%e5%91%bd%e4%bb%a4"></a>
+网络命令
+</h4><p>ping</p>
+<p>ifconfig</p>
+<p>netstatgrge</p>
+<p>netstat -tlun 查看本机正在监听的  t代表tcp  u代表udp</p>
+<p>l代表监听  n代表IP地址</p>
+<p>-rn  查看路由表</p>
+<p>-anp 所有端口号信息</p>
+<p>-anpt 查看tcp的端口信息</p>
+<h4 id="其他">
+<a class="header-anchor" href="#%e5%85%b6%e4%bb%96"></a>
+其他
+</h4><p>uname -a 查看本机版本和信息</p>
+<p>whoami</p>
+<p>id代表当前用户信息</p>
+<p>last 显示之前登录系统用户的信息</p>
+<p>lastlog所有用户最后依次登陆信息</p>
+<p>useradd 添加用户</p>
+<p>su 加用户名  切换到该用户权限</p>
+<p>在root下 passwd 用户名    改密码</p>
+<p>userdel 删除用户</p>
+<p>cat/var/log  查看日志    在一个路径就是查看指定目录下的日志</p>
+<p>history  查看历史命令</p>
+<p>cat~/.bash_history 查看历史操作命令</p>
+<p>crontab -l 计划脚本  定时执行   crontab -b 可以编辑脚本   用vim   按i就可以了</p>
+<p>crontab -u 用户 -l   某用户下的计划任务</p>
+<h4 id="查看进程">
+<a class="header-anchor" href="#%e6%9f%a5%e7%9c%8b%e8%bf%9b%e7%a8%8b"></a>
+查看进程
+</h4><p>ps aux |grep 进程</p>
+<p>a:查看其他用户  x:查看自己 u:查看进程的用户名和</p>
+<p>kill 进程号    kill -9 进程号（强制删除）</p>
+<p>删除后 /home下还有文件夹  用rm删除</p>
+<p>groups 用户名1 用户名2    查看在不在同一个用户组</p>
+<p>ps -u 用户名   查看指定用户进程</p>
+<p>top命令  实时查看刷新进程</p>
+<p>按m内存从大大小   按p占CPU排序  按c显示完整命令</p>
+</div>
+    <footer class="article-footer"><div class="share-wrapper"></div><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
+    <a
+      class="article-category-link"
+      href="/categories/%e6%93%8d%e4%bd%9c%e7%b3%bb%e7%bb%9f"
+      data-aos="zoom-in"
+      >操作系统</a
+    >
+    </li></ul>
+<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/linux"
+        rel="tag"
+        >Linux</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/%e5%91%bd%e4%bb%a4"
+        rel="tag"
+        >命令</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/%e6%9d%83%e9%99%90"
+        rel="tag"
+        >权限</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/%e8%bf%9b%e7%a8%8b"
+        rel="tag"
+        >进程</a
+      >
+    </li></ul>
+</footer>
+  </div><nav
+    id="article-nav"
+    aria-label="Article navigation"
+    data-aos="fade-up"
+  ><div class="article-nav-link-wrap left"><img
+              data-src="/images/cover4.png"
+              data-sizes="auto"
+              alt="网络基础：HTTPS 加密流程与 IP 地址分类"
+              class="lazyload"
+            /><a
+          href="/post/%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80-http%E4%B8%8Eip/"
+          aria-label="前一篇:网络基础：HTTPS 加密流程与 IP 地址分类"
+          title="前一篇:网络基础：HTTPS 加密流程与 IP 地址分类"
+        ></a>
+        <div class="article-nav-caption">前一篇</div>
+        <h3 class="article-nav-title">网络基础：HTTPS 加密流程与 IP 地址分类</h3>
+      </div><div class="article-nav-link-wrap right"><img
+              data-src="/images/cover7.png"
+              data-sizes="auto"
+              alt="Windows 常用网络命令"
+              class="lazyload"
+            /><a
+          href="/post/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4/"
+          aria-label="后一篇:Windows 常用网络命令"
+          title="后一篇:Windows 常用网络命令"
+        ></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">Windows 常用网络命令</h3>
+      </div></nav></article><section id="comments" data-aos="fade-up">
+<div class="comment-header"><h2 class="comment-title">说些什么吧！</h2>
+  <div class="comment-selector">
+    <div class="comment-selector-wrap"><div class="selector-item" data-selector="giscus">
+          <span>giscus</span>
+        </div></div>
+  </div>
+</div>
+
+<div class="comment-content"><div class="comment giscus-comment" data-aos="fade-up"
+     >
+    </div></div>
+</section></section>
+        </div><footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info"><div>
+      <span class="icon-copyright"></span>2026<span class="footer-info-sep rotate"></span>Houchenhao
+    </div><div>
+        基于&nbsp;<a
+          href="https://gohugo.io/"
+          target="_blank"
+          rel="noopener nofollow noreferrer"
+          >Hugo</a
+        >&nbsp;Theme.<a
+          href="https://github.com/D-Sketon/hugo-theme-reimu"
+          target="_blank"
+          rel="noopener nofollow noreferrer"
+          >Reimu</a
+        >
+      </div><div>
+        <span class="icon-brush"
+          >&nbsp;4.6k</span
+        >
+        &nbsp;|&nbsp;
+        <span class="icon-coffee">&nbsp;00:31</span>
+      </div><div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv"
+          >总访问量&nbsp;<span
+            id="busuanzi_value_site_pv"
+          ></span
+        ></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv"
+          >总访客量&nbsp;<span
+            id="busuanzi_value_site_uv"
+          ></span
+        ></span>
+      </div></div>
+</footer>
+<div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div><div id="mask" class="hide"></div>
+      </div><nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap"><div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class">
+  <nav id="TableOfContents">
+  <ul>
+    <li><a href="#linux指令">Linux指令</a></li>
+  </ul>
+
+  <ul>
+    <li>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+</div></div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img
+    data-src="/avatar/avatar.jpg"
+    data-sizes="auto"
+    alt="Houchenhao"
+    class="lazyload"
+  />
+  <div class="sidebar-author-name">Houchenhao</div>
+  <div class="sidebar-description">我是网络安全小登，欢迎大家来到我的博客</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div><div class="sidebar-state-number">19</div>
+  </div>
+  <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
+    <div>分类</div>
+    <div class="sidebar-state-number">
+      8
+    </div>
+  </a>
+  <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
+    <div>标签</div>
+    <div class="sidebar-state-number">57</div>
+  </a>
+</div>
+<div class="sidebar-social" ><div class="icon-email sidebar-social-icon">
+        <a
+          href="mailto:3405944767@qq.com"
+          itemprop="url"
+          target="_blank"
+          aria-label="email"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div><div class="icon-github sidebar-social-icon">
+        <a
+          href="https://github.com/Houchenhao"
+          itemprop="url"
+          target="_blank"
+          aria-label="github"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/"
+        aria-label="首页"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="home icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">首页</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/archives"
+        aria-label="归档"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="archives icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">归档</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/about"
+        aria-label="关于"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="about icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">关于</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/friend"
+        aria-label="友链"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="friend icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">友链</div>
+    </div></div></div></div><div class="sidebar-btn-wrapper">
+        <div class="sidebar-toc-btn current"></div>
+        <div class="sidebar-common-btn"></div>
+      </div></nav>
+</div><script
+    src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js"
+    
+    
+    
+    
+    integrity="sha384-3gT/vsepWkfz/ff7PpWNUeMzeWoH3cDhm/A8jM7ouoAK0/fP/9bcHHR5kHq2nf&#43;e" crossorigin="anonymous"></script><script
+    src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js"
+    
+    
+    
+    
+    integrity="sha384-J08i8An/QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script><script src="/js/main.js" integrity="" crossorigin="anonymous"  ></script><script src="/js/aos.js" integrity="" crossorigin="anonymous"  ></script><script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", aosInit);
+    } else {
+      aosInit();
+    }
+  </script><script src="/js/pjax_main.js" integrity="" crossorigin="anonymous" data-pjax ></script><script>
+  var setupFirework = () => {
+    if (! false  || !window.matchMedia('(max-width: 768px)').matches) {
+      if (window.firework) {
+        const options = JSON.parse("{\"excludeelements\":[\"a\",\"button\"],\"particles\":[]}");
+        options.excludeElements = options.excludeelements;
+        delete options.excludeelements;
+        window.firework(options);
+      }
+    }
+  }
+</script><script
+    src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js"
+    defer
+    
+    
+    onload="setupFirework()"
+    integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8&#43;pUoWX8n1rgq282T" crossorigin="anonymous"></script>
+
+<div id="lazy-script">
+  <div><script data-pjax>
+        window.REIMU_POST = {
+          author: "Houchenhao",
+          title: "Linux 命令学习笔记",
+          url: "https:\/\/Houchenhao.github.io\/post\/linux%E5%91%BD%E4%BB%A4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0\/",
+          description: "\rLinux指令\rls 列目录 ls -l 列目录和文件属性 d表示目录 -表示普通文件 ls -a 列隐藏文件 ls -la 所有隐藏属性 ll进文件\nrwx read write execute 读写执行 用户 组\ncd 进目录 cd .. cd -\npwd 路径打印\ncat 首字母＋Tab\nhead 看头 tail 看尾 \u0026ndash;lines= q 退出 less more 也是看\nESc\u002b:q!\nnano 修改文件\nvim 按i可以开始修改 wq 写完之后退出\nfile \u002b文件名\nwhere \u002b文件\necho 是打印\nh=\u0026ldquo;hello\u0026rdquo; echo $h …",
+          cover: "https:\/\/Houchenhao.github.io\/images\/banner.jpg",
+        };
+      </script><script src="/js/insert_highlight.js" integrity="" crossorigin="anonymous" data-pjax ></script><script src="/js/tabs.js" integrity="" crossorigin="anonymous" data-pjax defer></script><script type="module" data-pjax>const PhotoSwipeLightbox = (await safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js", "sha384-DiL6M\/gG\u002bwmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF\/N6lrZi\/")).default;const initPswp = (gallery, children) => {
+          if (_$$(`${gallery} ${children}`).length > 0) {
+            new PhotoSwipeLightbox({
+              gallery,
+              children,pswpModule: () => safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8\u002boTJ7m3DfYEWX1fu1scuS4\u002bs")}).init();
+          }
+        }
+        const pswp = () => {
+          initPswp('.article-entry', 'a.article-gallery-item');
+          initPswp('.article-gallery', 'a.article-gallery-item');
+        }
+        pswp()
+      </script><script data-pjax>
+  var loadScript = (src, integrity) => {
+    const script = document.createElement('script');
+    script.src = src;
+    if (integrity) script.integrity = integrity;
+    script.crossOrigin = 'anonymous';
+    return script;
+  };
+  var commentConfigKeys = ['valine', 'waline', 'twikoo', 'gitalk', 'giscus', 'disqus', 'utterances'];
+  var commentConfig = {giscus: {
+      enable: true,
+      load: async () => {
+        const container = document.querySelector('.giscus-comment');
+        if (!container) return;
+        container.style.display = 'block';
+
+        
+        const existingScript = container.querySelector('script[src*="giscus.app/client.js"]');
+        if (existingScript) existingScript.remove();
+        const existingFrame = document.querySelector('iframe.giscus-frame');
+        if (existingFrame) existingFrame.remove();
+
+        
+        const giscusScript = document.createElement('script');
+        const domMode = document.documentElement.getAttribute("data-theme");
+        const defaultTheme = { dark: 'dark', light: 'light' };
+        const customTheme = {
+          light: 'light' ? 'light' : new URL('\/css\/giscus_reimu_light.min.1c9117ab13381ea50ad3571ab1e8b46d655010bd9c9ddacf0c43960b5e87c02f.css', window.location.origin).href,
+          dark: 'dark' ? 'dark' : new URL('\/css\/giscus_reimu_dark.min.deaee0543e38199843fc43db0413d7061075752e6dd6c12e0cf21c5ac334c5c3.css', window.location.origin).href
+        };
+        const hasGiscusCorsHeader = async (url) => {
+          if (!url) return false;
+          if (!url.startsWith('http')) return true; 
+          try {
+            let response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            if (response.status === 405) {
+              response = await fetch(url, { method: 'GET', cache: 'no-store' });
+            }
+            const allowOrigin = response.headers.get('access-control-allow-origin') || '';
+            return allowOrigin === '*' || allowOrigin.split(',').map(value => value.trim()).includes('https://giscus.app');
+          } catch {
+            return false;
+          }
+        };
+        let giscusTheme = defaultTheme;
+        const [darkCorsOk, lightCorsOk] = await Promise.all([
+          hasGiscusCorsHeader(customTheme.dark),
+          hasGiscusCorsHeader(customTheme.light)
+        ]);
+        if (darkCorsOk && lightCorsOk) {
+          giscusTheme = customTheme;
+        }
+
+        const docLang = document.documentElement.lang || 'en';
+        const langBase = docLang.split('-')[0];
+        const supportedLangs = ['ar', 'be', 'bg', 'ca', 'cs', 'da', 'de', 'en', 
+        'eo', 'es', 'eu', 'fa', 'fr', 'gr', 'hbs', 'he', 'hu', 'id', 'it', 'ja', 
+        'kh', 'ko', 'nl', 'pl', 'pt', 'ro', 'ru', 'th', 'tr', 'uk', 'uz', 'vi', 'zh-CN', 'zh-HK', 'zh-TW'];
+        const giscusLang = supportedLangs.includes(docLang) ? docLang : supportedLangs.includes(langBase) ? langBase : 'en';
+
+        giscusScript.src = 'https://giscus.app/client.js';
+        giscusScript.setAttribute('data-repo', 'Houchenhao\/Houchenhao.github.io');
+        giscusScript.setAttribute('data-repo-id', 'R_kgDOR2fqyQ');
+        giscusScript.setAttribute('data-category', 'Announcements');
+        giscusScript.setAttribute('data-category-id', 'DIC_kwDOR2fqyc4C5wlt');
+        giscusScript.setAttribute('data-mapping', '0');
+        giscusScript.setAttribute('data-strict', '0');
+        giscusScript.setAttribute('data-reactions-enabled', '1');
+        giscusScript.setAttribute('data-emit-metadata', '0');
+        giscusScript.setAttribute('data-input-position', 'bottom');
+        giscusScript.setAttribute('data-theme', domMode === 'dark' ? giscusTheme.dark : giscusTheme.light);
+        giscusScript.setAttribute('data-lang', giscusLang);
+        giscusScript.setAttribute('crossorigin', 'anonymous');
+        giscusScript.async = true;
+        container.appendChild(giscusScript);
+         const themeHandler = (e) => {
+          const isDark = e.detail.isDark;
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe || !iframe.contentWindow) {
+            document.body.removeEventListener('reimu:theme-set', themeHandler);
+            return;
+          }
+          iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: isDark ? giscusTheme.dark : giscusTheme.light } } }, 'https://giscus.app');
+        };
+        document.body.addEventListener('reimu:theme-set', themeHandler);
+      }
+    },};
+  commentConfig.enable = commentConfigKeys.some(key => commentConfig?.[key]?.enable);
+
+  var defaultComment = '';
+  if (commentConfig.enable) {
+    
+    var savedCommentType = localStorage.getItem('commentType');
+    
+    
+    if (savedCommentType) {
+      if (commentConfig[savedCommentType]?.enable) {
+        defaultComment = savedCommentType;
+      }
+    }
+    
+    
+    if (!defaultComment) {
+      var configDefault = 'giscus';
+      if (commentConfig[configDefault]?.enable) {
+        defaultComment = configDefault;
+      }
+    }
+    
+    
+    if (!defaultComment) {
+      defaultComment = commentConfigKeys.find(sys => commentConfig?.[sys]?.enable) || '';
+    }
+  }
+
+  function loadComments() {
+    if (!commentConfig.enable) return;
+    
+    const loadedComments = {
+      valine: false,
+      waline: false,
+      twikoo: false,
+      gitalk: false,
+      giscus: false
+    };
+
+    
+    const hideAllComments = () => {
+      const commentContainers = document.querySelectorAll('.comment');
+      commentContainers.forEach(container => {
+        container.style.display = 'none';
+      });
+    };
+
+    
+    const loadCommentSystem = (type) => {
+      if (loadedComments[type]) {
+        
+        document.querySelector(`.${type}-comment`).style.display = 'block';
+        return;
+      }
+
+      
+      commentConfig[type]?.load();
+      loadedComments[type] = true;
+    };
+
+    
+    const changeActiveCommentItems = (item) => {
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let i = 0; i < commentItems.length; i++) {
+        commentItems[i].classList.remove('active');
+      }
+      item.classList.add('active');
+
+      
+      const commentType = item.getAttribute('data-selector');
+
+      
+      hideAllComments();
+
+      
+      loadCommentSystem(commentType);
+    };
+
+    const commentInit = () => {
+      
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let item of commentItems) {
+        item.addEventListener('click', () => {
+          
+          const commentType = item.getAttribute('data-selector');
+          window.localStorage.setItem('commentType', commentType);
+          
+          changeActiveCommentItems(item);
+        });
+      }
+
+      
+      if (defaultComment) {
+        const defaultSelectorItem = document.querySelector(`[data-selector="${defaultComment}"]`);
+        if (!defaultSelectorItem) return;
+        defaultSelectorItem.style.display = 'block';
+        defaultSelectorItem.classList.add('active');
+        loadCommentSystem(defaultComment);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', commentInit);
+    } else {
+      commentInit();
+    }
+  };
+  loadComments();
+</script></div>
+</div><script
+    src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js"
+    
+    async
+    
+    
+    integrity="sha384-0M75wtSkhjIInv4coYlaJU83&#43;OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id&#43;S" crossorigin="anonymous"></script><script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (let registration of registrations) {
+          registration.unregister();
+        }
+      });
+    }
+  </script><script>
+  const reimuCopyright = String.raw`
+   ______     ______     __     __    __     __  __    
+  /\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+  \ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+   \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+    \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                    
+  `;
+  console.log(String.raw`%c ${reimuCopyright}`, "color: #ff5252;");
+  console.log(
+    "%c Theme.Reimu" + " %c https://github.com/D-Sketon/hugo-theme-reimu ",
+    "color: white; background: #ff5252; padding:5px 0;",
+    "padding:4px;border:1px solid #ff5252;",
+  );
+</script></body>
+</html>

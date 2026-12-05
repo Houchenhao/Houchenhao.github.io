@@ -1,0 +1,930 @@
+<!doctype html>
+<html
+  lang="zh-cn" 
+  data-theme-mode="auto"
+  >
+  <head><meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, shrink-to-fit=no"
+/><title>
+  数据结构与算法学习地图 | Houchenhao
+</title>
+<meta name="description" content="我是网络安全小登，欢迎大家来到我的博客"/><script>
+  window.siteConfig = JSON.parse("{\"anchor_icon\":null,\"base\":\"https://Houchenhao.github.io/\",\"clipboard\":{\"copyright\":{\"count\":50,\"enable\":false,\"license_type\":\"by-nc-sa\"},\"fail\":{\"en\":\"Copy failed (ﾟ⊿ﾟ)ﾂ\",\"ja\":\"コピー失敗 (ﾟ⊿ﾟ)ﾂ\",\"pt-br\":\"Falha ao copiar (ﾟ⊿ﾟ)ﾂ\",\"zh-cn\":\"复制失败 (ﾟ⊿ﾟ)ﾂ\",\"zh-tw\":\"複製失敗 (ﾟ⊿ﾟ)ﾂ\"},\"success\":{\"en\":\"Copy successfully (*^▽^*)\",\"ja\":\"コピー成功 (*^▽^*)\",\"pt-br\":\"Copiado com sucesso (*^▽^*)\",\"zh-cn\":\"复制成功 (*^▽^*)\",\"zh-tw\":\"複製成功 (*^▽^*)\"}},\"code_block\":{\"expand\":true},\"icon_font\":\"4552607_a0oqhord1y\",\"outdate\":{\"daysago\":180,\"enable\":false,\"message\":{\"en\":\"This article was last updated on {time}. Please note that the content may no longer be applicable.\",\"ja\":\"この記事は最終更新日：{time}。記載内容が現在有効でない可能性がありますのでご注意ください。\",\"pt-br\":\"Este artigo foi atualizado pela última vez em {time}. Observe que o conteúdo pode não ser mais aplicável.\",\"zh-cn\":\"本文最后更新于 {time}，请注意文中内容可能已不适用。\",\"zh-tw\":\"本文最後更新於 {time}，請注意文中內容可能已不適用。\"}}}");
+  
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload"
+  as="style"
+  href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7cNoto%20Serif%20SC:400,400italic,700,700italic&amp;display=swap"
+/>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7cNoto%20Serif%20SC:400,400italic,700,700italic&amp;display=swap"
+  media="print"
+  onload="this.media='all'"
+/>
+<link
+    rel="preload"
+    href="//at.alicdn.com/t/c/font_4552607_a0oqhord1y.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin="anonymous"
+  /><link rel="stylesheet" href="/css/loader.min.ac746e154f756f8220326eeb52a719f142ab038be5a8ddf30ea5ef15ef2356ea.css" /><meta property="og:type" content="website" />
+  <meta property="og:title" content="数据结构与算法学习地图 | Houchenhao" />
+  <meta
+    property="og:description"
+    content="我是网络安全小登，欢迎大家来到我的博客"
+  />
+  <meta property="og:url" content="https://Houchenhao.github.io/post/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE/" />
+  <meta
+    property="og:site_name"
+    content="我的个人博客"
+  />
+  <meta property="og:image" content="https://Houchenhao.github.io/images/banner.jpg" />
+  <meta property="article:author" content="Houchenhao" />
+  <meta property="article:published_time" content="2026-04-22T08:20:00&#43;08:00" />
+  <meta property="article:modified_time" content="2026-04-22T08:20:00&#43;08:00" /><meta property="article:tag" content="数据结构, 算法, CTF" /><meta name="twitter:card" content="summary" /><meta name="twitter:image" content="https://Houchenhao.github.io/images/banner.jpg" />
+<link rel="shortcut icon" href="/favicon.ico"><link rel="stylesheet" href="/css/main.min.97aa948a2dd370a40a0c52ce12da2f6f76a5ad8cf1e9e074c17bc7fa689e07eb.css" /><link
+    rel="preload"
+    as="style"
+    href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css"
+    integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous"
+    onload="this.onload=null;this.rel='stylesheet'"
+  /><link
+    rel="preload"
+    as="style"
+    href="https://npm.webcache.cn/katex@0.16.24/dist/katex.min.css"
+    integrity="sha384-tTgKLjMYmJr94v8qu2PE5MUGSMbyN2xiH266JUB3gpm8vnnJywd1dWSOEfrFz&#43;YI" crossorigin="anonymous"
+    onload="this.onload=null;this.rel='stylesheet'"
+  /><script
+    src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js"
+    
+    
+    
+    
+    integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script><link
+    rel="stylesheet"
+    href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css"
+    integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous"/></head>
+  <body><div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate"><svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+          M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg></div><div class="loading-word">加载中...</div>
+    </div>
+  </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script><div id="copy-tooltip"></div>
+<div id="lang-tooltip">
+本文章没有找到对应的语言版本
+</div>
+<div id="heatmap-tooltip"></div><div id="container">
+      <div id="wrap"><div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation"><a class="main-nav-link-wrap" href="/"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="home icon" class="" style="height: 1em;"></div><span class="main-nav-link">首页</span>
+      </a><a class="main-nav-link-wrap" href="/archives"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="archives icon" class="" style="height: 1em;"></div><span class="main-nav-link">归档</span>
+      </a><a class="main-nav-link-wrap" href="/about"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="about icon" class="" style="height: 1em;"></div><span class="main-nav-link">关于</span>
+      </a><a class="main-nav-link-wrap" href="/friend"><div class='main-nav-icon icon '><img src="/images/mama.png" alt="friend icon" class="" style="height: 1em;"></div><span class="main-nav-link">友链</span>
+      </a><a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation"></nav></div>
+<header id="header" aria-label="Site header"><picture></picture><img  fetchpriority="high" src="/images/banner.jpg" alt="数据结构与算法学习地图"><div id="header-outer">
+    <div id="header-title"><span id="logo">
+            <h1 data-aos="slide-up">数据结构与算法学习地图</h1>
+          </span><h2 id="subtitle-wrap" data-aos="slide-down"></h2></div>
+  </div>
+</header><div id="content"
+          aria-label="Page content"
+          
+          class="sidebar-right"  ><aside id="sidebar" aria-label="Sidebar"><div class="sidebar-wrapper-container sticky"><div class="sidebar-wrapper">
+    <div
+      class="sidebar-wrap"
+      data-aos="fade-up"
+    ><div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class">
+  <nav id="TableOfContents">
+  <ul>
+    <li><a href="#算法">算法</a></li>
+    <li><a href="#第一部分基础数据结构你的工具箱">第一部分：基础数据结构——你的“工具箱”</a></li>
+    <li><a href="#第二部分核心算法策略你的兵法">第二部分：核心算法策略——你的“兵法”</a>
+      <ul>
+        <li><a href="#1-我需要在数据中查找什么">1. 我需要在数据中查找什么？</a></li>
+        <li><a href="#2-我需要把一堆东西安排得明明白白">2. 我需要把一堆东西安排得明明白白？</a></li>
+        <li><a href="#3-在资源有限的情况下如何达到最好或最省">3. 在资源有限的情况下，如何达到最好（或最省）？</a></li>
+        <li><a href="#4-数据挖掘与模式发现ai安全的交叉领域">4. 数据挖掘与模式发现（AI/安全的交叉领域）</a></li>
+      </ul>
+    </li>
+    <li><a href="#第三部分ctf网络安全领域的专项战略地图">第三部分：CTF/网络安全领域的“专项战略地图”</a></li>
+    <li><a href="#总结">总结：</a></li>
+  </ul>
+</nav>
+</div></div>
+          <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img
+    data-src="/avatar/avatar.jpg"
+    data-sizes="auto"
+    alt="Houchenhao"
+    class="lazyload"
+  />
+  <div class="sidebar-author-name">Houchenhao</div>
+  <div class="sidebar-description">我是网络安全小登，欢迎大家来到我的博客</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div><div class="sidebar-state-number">19</div>
+  </div>
+  <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
+    <div>分类</div>
+    <div class="sidebar-state-number">
+      8
+    </div>
+  </a>
+  <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
+    <div>标签</div>
+    <div class="sidebar-state-number">57</div>
+  </a>
+</div>
+<div class="sidebar-social" ><div class="icon-email sidebar-social-icon">
+        <a
+          href="mailto:3405944767@qq.com"
+          itemprop="url"
+          target="_blank"
+          aria-label="email"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div><div class="icon-github sidebar-social-icon">
+        <a
+          href="https://github.com/Houchenhao"
+          itemprop="url"
+          target="_blank"
+          aria-label="github"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/"
+        aria-label="首页"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="home icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">首页</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/archives"
+        aria-label="归档"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="archives icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">归档</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/about"
+        aria-label="关于"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="about icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">关于</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/friend"
+        aria-label="友链"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="friend icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">友链</div>
+    </div></div></div><div class="sidebar-btn-wrapper" style="position:static">
+            <div class="sidebar-toc-btn current"></div>
+            <div class="sidebar-common-btn"></div>
+          </div></div>
+  </div><div class="sidebar-widget"></div></div></aside>
+<section id="main" aria-label="Main content"><article
+  class="h-entry article"
+  itemscope
+  itemtype="https://schema.org/BlogPosting"
+>
+  <div
+    class="article-inner"
+    data-aos="fade-up"
+  >
+    <div class="article-meta"><div class="article-date">
+  <span
+    class="article-date-link icon-calendar"
+    data-aos="zoom-in"
+  >
+    <time datetime="2026-04-22 08:20:00 &#43;0800 CST" itemprop="datePublished"
+      >2026-04-22</time
+    >
+    <time style="display: none;" id="post-update-time"
+      >2026-04-22</time
+    >
+  </span></div>
+</div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><h2 id="算法">
+<a class="header-anchor" href="#%e7%ae%97%e6%b3%95"></a>
+算法
+</h2><ul>
+<li><strong>正在贬值的部分（“术”）：</strong> 手写代码的能力、默写标准解法的熟练度、应对无AI竞赛的刷题技巧。这部分正在被AI快速替代。</li>
+<li><strong>正在升值的部分（“道”）：</strong> 面对复杂问题时的<strong>拆解能力</strong>、对算法模型的<strong>场景匹配能力</strong>、对复杂度的<strong>权衡决策能力</strong>。这部分是AI难以替代的“人类壁垒”。</li>
+</ul>
+<h2 id="第一部分基础数据结构你的工具箱">
+<a class="header-anchor" href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86%e5%9f%ba%e7%a1%80%e6%95%b0%e6%8d%ae%e7%bb%93%e6%9e%84%e4%bd%a0%e7%9a%84%e5%b7%a5%e5%85%b7%e7%ae%b1"></a>
+第一部分：基础数据结构——你的“工具箱”
+</h2><p>在任何复杂的策略之前，首先要识别出数据长什么样。这就像你要修理东西，先得知道手里拿的是扳手还是螺丝刀。</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">数据结构</th>
+          <th style="text-align: left">它长什么样？</th>
+          <th style="text-align: left">核心解决什么问题？</th>
+          <th style="text-align: left">看到什么场景用它？</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong>数组 / 链表</strong></td>
+          <td style="text-align: left">一串排着队的元素。</td>
+          <td style="text-align: left">存储和遍历一组数据。</td>
+          <td style="text-align: left">几乎是一切程序的基础。需要快速访问用数组，需要频繁插入删除用链表。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>栈</strong></td>
+          <td style="text-align: left">一个桶。后进先出。</td>
+          <td style="text-align: left">处理具有“回溯”性质的问题。</td>
+          <td style="text-align: left"><strong>CTF/安全场景</strong>：函数调用栈跟踪、括号匹配检测、表达式求值、浏览器的后退功能。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>队列</strong></td>
+          <td style="text-align: left">一根管道。先进先出。</td>
+          <td style="text-align: left">处理具有“排队”性质的问题。</td>
+          <td style="text-align: left"><strong>CTF/安全场景</strong>：广度优先搜索（BFS）的基础、任务调度、处理并发请求的缓冲池。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>哈希表</strong></td>
+          <td style="text-align: left">一个超级查找表。</td>
+          <td style="text-align: left">在几乎不花时间的情况下，快速查找、删除、插入数据。</td>
+          <td style="text-align: left"><strong>通用/安全</strong>：建索引、缓存数据、检查重复元素。在Web安全中，用来快速匹配恶意负载特征库。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>树</strong></td>
+          <td style="text-align: left">一个分层的目录。有根有叶。</td>
+          <td style="text-align: left">表示具有层级关系的数据。</td>
+          <td style="text-align: left"><strong>通用</strong>：文件系统、域名解析（DNS）。<strong>算法核心</strong>：二叉搜索树（快速查找）、堆（找最大值/最小值）。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>图</strong></td>
+          <td style="text-align: left">一张地图（网络）。节点和连线。</td>
+          <td style="text-align: left">表示实体之间的复杂关系。</td>
+          <td style="text-align: left"><strong>CTF/安全场景</strong>：社交网络分析（找攻击者关联）、网络拓扑分析（找关键节点）、推荐系统。</td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="第二部分核心算法策略你的兵法">
+<a class="header-anchor" href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e6%a0%b8%e5%bf%83%e7%ae%97%e6%b3%95%e7%ad%96%e7%95%a5%e4%bd%a0%e7%9a%84%e5%85%b5%e6%b3%95"></a>
+第二部分：核心算法策略——你的“兵法”
+</h2><p>这是你作为“战略师”的核心。当你面对一个具体的、复杂的问题时，你需要调用这部分知识来制定作战计划。</p>
+<h3 id="1-我需要在数据中查找什么">
+<a class="header-anchor" href="#1-%e6%88%91%e9%9c%80%e8%a6%81%e5%9c%a8%e6%95%b0%e6%8d%ae%e4%b8%ad%e6%9f%a5%e6%89%be%e4%bb%80%e4%b9%88"></a>
+1. 我需要在数据中查找什么？
+</h3><ul>
+<li><strong>场景</strong>：给你一个有序的列表（比如排好序的IP黑名单），快速找到某个IP在不在里面。</li>
+<li><strong>战略</strong>：<strong>查找策略</strong>。</li>
+<li><strong>工具包</strong>：
+<ul>
+<li><strong>二分查找</strong>：数据是有序的，就用它。效率极高。<strong>（必知）</strong></li>
+<li><strong>深度优先搜索（DFS）</strong>：一条道走到黑。适合“是否存在一条路径”、“遍历所有可能性”（如走迷宫）。<strong>（必知）</strong></li>
+<li><strong>广度优先搜索（BFS）</strong>：层层递进。适合找“最短路径”、“最少步骤”。<strong>（必知）</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="2-我需要把一堆东西安排得明明白白">
+<a class="header-anchor" href="#2-%e6%88%91%e9%9c%80%e8%a6%81%e6%8a%8a%e4%b8%80%e5%a0%86%e4%b8%9c%e8%a5%bf%e5%ae%89%e6%8e%92%e5%be%97%e6%98%8e%e6%98%8e%e7%99%bd%e7%99%bd"></a>
+2. 我需要把一堆东西安排得明明白白？
+</h3><ul>
+<li><strong>场景</strong>：CPU处理任务、物流规划、比赛日程安排。</li>
+<li><strong>战略</strong>：<strong>排序与调度策略</strong>。</li>
+<li><strong>工具包</strong>：
+<ul>
+<li><strong>各种排序（快排、归并、堆排）</strong>：<strong>你不需要会手写，但必须知道</strong>：快排是通用的，归并排序适合处理超大数据（外部排序），堆排序适合在数据流中动态找最大/最小。在CTF逆向中，识别出用了什么排序算法能帮你理解程序逻辑。</li>
+<li><strong>拓扑排序</strong>：当事情有依赖关系时（A必须先于B完成），用它排出执行顺序。比如编译依赖、课程安排。<strong>（推荐了解）</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="3-在资源有限的情况下如何达到最好或最省">
+<a class="header-anchor" href="#3-%e5%9c%a8%e8%b5%84%e6%ba%90%e6%9c%89%e9%99%90%e7%9a%84%e6%83%85%e5%86%b5%e4%b8%8b%e5%a6%82%e4%bd%95%e8%be%be%e5%88%b0%e6%9c%80%e5%a5%bd%e6%88%96%e6%9c%80%e7%9c%81"></a>
+3. 在资源有限的情况下，如何达到最好（或最省）？
+</h3><ul>
+<li><strong>场景</strong>：网络流量最小化、地图导航、布线成本最低。</li>
+<li><strong>战略</strong>：<strong>图论与优化策略</strong>。这是算法中最有价值的部分之一。</li>
+<li><strong>工具包</strong>：
+<ul>
+<li><strong>最短路径（Dijkstra、Floyd）</strong>：地图导航。<strong>Dijkstra</strong>是“从一个点到其他所有点的最短路径”（无负权）。<strong>（必知）</strong> 在网络攻防中，模拟攻击路径时这就是核心模型。</li>
+<li><strong>最小生成树（Prim、Kruskal）</strong>：如何用最低成本（比如最少的电缆）把所有点连接起来。设计网络布线、管道铺设。<strong>（推荐了解）</strong></li>
+<li><strong>动态规划（DP）</strong>：这是最难也是最强大的。核心思想是**“大事化小，记住结果”<strong>。适合求“最值”问题（最多、最少、最长），且问题能拆分成重叠的子问题。比如：背包问题（资源有限下装价值最高的东西）、最长公共子序列（对比文件差异，就是diff工具的原理）。</strong>（理解其思想即可，不建议死磕难题）**</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-数据挖掘与模式发现ai安全的交叉领域">
+<a class="header-anchor" href="#4-%e6%95%b0%e6%8d%ae%e6%8c%96%e6%8e%98%e4%b8%8e%e6%a8%a1%e5%bc%8f%e5%8f%91%e7%8e%b0ai%e5%ae%89%e5%85%a8%e7%9a%84%e4%ba%a4%e5%8f%89%e9%a2%86%e5%9f%9f"></a>
+4. 数据挖掘与模式发现（AI/安全的交叉领域）
+</h3><ul>
+<li><strong>场景</strong>：从海量日志中发现攻击模式、对用户进行分群、做推荐系统。</li>
+<li><strong>战略</strong>：<strong>统计与机器学习策略</strong>。</li>
+<li><strong>工具包</strong>：
+<ul>
+<li><strong>分类（KNN、决策树、SVM）</strong>：把新东西归类。比如，根据邮件特征判断它是垃圾邮件还是正常邮件。<strong>（了解应用场景）</strong></li>
+<li><strong>聚类（K-Means）</strong>：把一堆东西自动分成几堆。比如，在流量日志中，自动把相似的攻击行为聚成一类，发现未知攻击。<strong>（了解应用场景）</strong></li>
+<li><strong>关联规则（Apriori）</strong>：发现“买了A的人也常买B”这种规律。<strong>（了解应用场景）</strong></li>
+<li><strong>PageRank</strong>：给网页排名。核心思想是被越多高质量页面引用，自己质量就越高。这是搜索引擎的基石，也适用于社交网络影响力分析。<strong>（了解思想）</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="第三部分ctf网络安全领域的专项战略地图">
+<a class="header-anchor" href="#%e7%ac%ac%e4%b8%89%e9%83%a8%e5%88%86ctf%e7%bd%91%e7%bb%9c%e5%ae%89%e5%85%a8%e9%a2%86%e5%9f%9f%e7%9a%84%e4%b8%93%e9%a1%b9%e6%88%98%e7%95%a5%e5%9c%b0%e5%9b%be"></a>
+第三部分：CTF/网络安全领域的“专项战略地图”
+</h2><p>把上面的通用兵法，具体落到你的主战场上，你的“规划”会是这样的：</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">在CTF中遇到的情况</th>
+          <th style="text-align: left">问题的本质（需要识别）</th>
+          <th style="text-align: left">可以用的算法策略（规划）</th>
+          <th style="text-align: left">执行（AI来写）</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong>逆向工程</strong>：拿到一个程序，看到它用了某种排序或查找。</td>
+          <td style="text-align: left">这是一个<strong>已知的算法模式</strong>。</td>
+          <td style="text-align: left">“它这里用了<strong>快速排序</strong>，这里是<strong>二分查找</strong>。我可以让AI生成对应算法的特征代码，帮我在内存中快速定位关键数据。”</td>
+          <td style="text-align: left">AI生成快速排序/二分查找的示例代码。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>Pwn / 二进制</strong>：需要泄露内存地址，绕过ASLR(地址空间布局随机化)。</td>
+          <td style="text-align: left">需要<strong>暴力枚举</strong>或<strong>部分覆盖</strong>。</td>
+          <td style="text-align: left">“需要用<strong>贪心策略</strong>，先泄露一个字节，根据反馈再泄露下一个。这本质上是一种按位的<strong>深度优先搜索</strong>。”</td>
+          <td style="text-align: left">AI写一个自动化的、按位爆破的脚本框架。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>Web安全</strong>：发现一个接口有逻辑漏洞，可以无限次重放请求。</td>
+          <td style="text-align: left">这是一个<strong>有限资源下的最优解问题</strong>。</td>
+          <td style="text-align: left">“需要在被WAF封IP之前，用最快的速度遍历所有可能的ID。这是一个典型的<strong>广度优先搜索</strong>（BFS）任务，我需要把待测ID放进队列，开启多线程。”</td>
+          <td style="text-align: left">AI写一个支持多线程、队列管理的并发请求脚本。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>密码学</strong>：遇到一个加密算法，需要逆向破解。</td>
+          <td style="text-align: left">这是一个<strong>数学函数/映射</strong>问题。</td>
+          <td style="text-align: left">“算法看起来用了<strong>模幂运算</strong>，核心是<strong>欧几里得算法</strong>求逆元。我让AI用数学库实现一下这个大数运算。”</td>
+          <td style="text-align: left">AI调用Python的gmpy2库，实现扩展欧几里得算法。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>流量分析</strong>：拿到海量的PCAP包。</td>
+          <td style="text-align: left">这是<strong>数据挖掘/模式识别</strong>问题。</td>
+          <td style="text-align: left">“要用<strong>聚类算法</strong>把相似的流量会话分到一起，找出异常的、偏离正常簇的那一个。然后用<strong>关联规则</strong>分析它在和哪些异常IP通信。”</td>
+          <td style="text-align: left">AI调用Sklearn库，写一个K-Means聚类分析的脚本。</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="总结">
+<a class="header-anchor" href="#%e6%80%bb%e7%bb%93"></a>
+总结：
+</h2><ol>
+<li>
+<ul>
+<li><strong>数据结构</strong>：数组、链表、栈、队列、哈希表、树、图。</li>
+<li><strong>算法思想</strong>：<strong>二分查找、DFS、BFS、Dijkstra（最短路径）、排序（快排、归并）、动态规划（基本思想）。</strong></li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>其他图算法</strong>：最小生成树、拓扑排序、最大流。</li>
+<li><strong>经典模型</strong>：生产者-消费者问题（队列）、背包问题（DP）。</li>
+<li><strong>机器学习基础</strong>：分类、聚类、回归是干什么的。</li>
+</ul>
+<p><img src="/images/image-20260306184313161.png" alt="image-20260306184313161"></p>
+</li>
+</ol>
+</div>
+    <footer class="article-footer"><div class="share-wrapper"></div><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
+    <a
+      class="article-category-link"
+      href="/categories/%e8%ae%a1%e7%ae%97%e6%9c%ba%e5%9f%ba%e7%a1%80"
+      data-aos="zoom-in"
+      >计算机基础</a
+    >
+    </li></ul>
+<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/%e6%95%b0%e6%8d%ae%e7%bb%93%e6%9e%84"
+        rel="tag"
+        >数据结构</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/%e7%ae%97%e6%b3%95"
+        rel="tag"
+        >算法</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/tags/ctf"
+        rel="tag"
+        >CTF</a
+      >
+    </li></ul>
+</footer>
+  </div><nav
+    id="article-nav"
+    aria-label="Article navigation"
+    data-aos="fade-up"
+  ><div class="article-nav-link-wrap left"><img
+              data-src="/images/cover6.png"
+              data-sizes="auto"
+              alt="虚拟机与靶场环境搭建（Kali / phpStudy / FTP）"
+              class="lazyload"
+            /><a
+          href="/post/%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%B8%8E%E9%9D%B6%E5%9C%BA%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/"
+          aria-label="前一篇:虚拟机与靶场环境搭建（Kali / phpStudy / FTP）"
+          title="前一篇:虚拟机与靶场环境搭建（Kali / phpStudy / FTP）"
+        ></a>
+        <div class="article-nav-caption">前一篇</div>
+        <h3 class="article-nav-title">虚拟机与靶场环境搭建（Kali / phpStudy / FTP）</h3>
+      </div><div class="article-nav-link-wrap right"><img
+              data-src="/images/cover1.jpg"
+              data-sizes="auto"
+              alt="数据库基础与 SQL 注入原理"
+              class="lazyload"
+            /><a
+          href="/post/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%9F%BA%E7%A1%80%E4%B8%8Esql%E6%B3%A8%E5%85%A5%E5%8E%9F%E7%90%86/"
+          aria-label="后一篇:数据库基础与 SQL 注入原理"
+          title="后一篇:数据库基础与 SQL 注入原理"
+        ></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">数据库基础与 SQL 注入原理</h3>
+      </div></nav></article><section id="comments" data-aos="fade-up">
+<div class="comment-header"><h2 class="comment-title">说些什么吧！</h2>
+  <div class="comment-selector">
+    <div class="comment-selector-wrap"><div class="selector-item" data-selector="giscus">
+          <span>giscus</span>
+        </div></div>
+  </div>
+</div>
+
+<div class="comment-content"><div class="comment giscus-comment" data-aos="fade-up"
+     >
+    </div></div>
+</section></section>
+        </div><footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info"><div>
+      <span class="icon-copyright"></span>2026<span class="footer-info-sep rotate"></span>Houchenhao
+    </div><div>
+        基于&nbsp;<a
+          href="https://gohugo.io/"
+          target="_blank"
+          rel="noopener nofollow noreferrer"
+          >Hugo</a
+        >&nbsp;Theme.<a
+          href="https://github.com/D-Sketon/hugo-theme-reimu"
+          target="_blank"
+          rel="noopener nofollow noreferrer"
+          >Reimu</a
+        >
+      </div><div>
+        <span class="icon-brush"
+          >&nbsp;4.6k</span
+        >
+        &nbsp;|&nbsp;
+        <span class="icon-coffee">&nbsp;00:31</span>
+      </div><div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv"
+          >总访问量&nbsp;<span
+            id="busuanzi_value_site_pv"
+          ></span
+        ></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv"
+          >总访客量&nbsp;<span
+            id="busuanzi_value_site_uv"
+          ></span
+        ></span>
+      </div></div>
+</footer>
+<div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div><div id="mask" class="hide"></div>
+      </div><nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap"><div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class">
+  <nav id="TableOfContents">
+  <ul>
+    <li><a href="#算法">算法</a></li>
+    <li><a href="#第一部分基础数据结构你的工具箱">第一部分：基础数据结构——你的“工具箱”</a></li>
+    <li><a href="#第二部分核心算法策略你的兵法">第二部分：核心算法策略——你的“兵法”</a>
+      <ul>
+        <li><a href="#1-我需要在数据中查找什么">1. 我需要在数据中查找什么？</a></li>
+        <li><a href="#2-我需要把一堆东西安排得明明白白">2. 我需要把一堆东西安排得明明白白？</a></li>
+        <li><a href="#3-在资源有限的情况下如何达到最好或最省">3. 在资源有限的情况下，如何达到最好（或最省）？</a></li>
+        <li><a href="#4-数据挖掘与模式发现ai安全的交叉领域">4. 数据挖掘与模式发现（AI/安全的交叉领域）</a></li>
+      </ul>
+    </li>
+    <li><a href="#第三部分ctf网络安全领域的专项战略地图">第三部分：CTF/网络安全领域的“专项战略地图”</a></li>
+    <li><a href="#总结">总结：</a></li>
+  </ul>
+</nav>
+</div></div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img
+    data-src="/avatar/avatar.jpg"
+    data-sizes="auto"
+    alt="Houchenhao"
+    class="lazyload"
+  />
+  <div class="sidebar-author-name">Houchenhao</div>
+  <div class="sidebar-description">我是网络安全小登，欢迎大家来到我的博客</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div><div class="sidebar-state-number">19</div>
+  </div>
+  <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
+    <div>分类</div>
+    <div class="sidebar-state-number">
+      8
+    </div>
+  </a>
+  <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
+    <div>标签</div>
+    <div class="sidebar-state-number">57</div>
+  </a>
+</div>
+<div class="sidebar-social" ><div class="icon-email sidebar-social-icon">
+        <a
+          href="mailto:3405944767@qq.com"
+          itemprop="url"
+          target="_blank"
+          aria-label="email"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div><div class="icon-github sidebar-social-icon">
+        <a
+          href="https://github.com/Houchenhao"
+          itemprop="url"
+          target="_blank"
+          aria-label="github"
+          rel="noopener nofollow noreferrer"
+        ></a>
+      </div></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/"
+        aria-label="首页"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="home icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">首页</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/archives"
+        aria-label="归档"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="archives icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">归档</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/about"
+        aria-label="关于"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="about icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">关于</div>
+    </div><div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="/friend"
+        aria-label="友链"
+      ></a><div class='sidebar-menu-icon icon '><img src="/images/mama.png" alt="friend icon" class="" style="height: 1em;"></div><div class="sidebar-menu-link">友链</div>
+    </div></div></div></div><div class="sidebar-btn-wrapper">
+        <div class="sidebar-toc-btn current"></div>
+        <div class="sidebar-common-btn"></div>
+      </div></nav>
+</div><script
+    src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js"
+    
+    
+    
+    
+    integrity="sha384-3gT/vsepWkfz/ff7PpWNUeMzeWoH3cDhm/A8jM7ouoAK0/fP/9bcHHR5kHq2nf&#43;e" crossorigin="anonymous"></script><script
+    src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js"
+    
+    
+    
+    
+    integrity="sha384-J08i8An/QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script><script src="/js/main.js" integrity="" crossorigin="anonymous"  ></script><script src="/js/aos.js" integrity="" crossorigin="anonymous"  ></script><script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", aosInit);
+    } else {
+      aosInit();
+    }
+  </script><script src="/js/pjax_main.js" integrity="" crossorigin="anonymous" data-pjax ></script><script>
+  var setupFirework = () => {
+    if (! false  || !window.matchMedia('(max-width: 768px)').matches) {
+      if (window.firework) {
+        const options = JSON.parse("{\"excludeelements\":[\"a\",\"button\"],\"particles\":[]}");
+        options.excludeElements = options.excludeelements;
+        delete options.excludeelements;
+        window.firework(options);
+      }
+    }
+  }
+</script><script
+    src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js"
+    defer
+    
+    
+    onload="setupFirework()"
+    integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8&#43;pUoWX8n1rgq282T" crossorigin="anonymous"></script>
+
+<div id="lazy-script">
+  <div><script data-pjax>
+        window.REIMU_POST = {
+          author: "Houchenhao",
+          title: "数据结构与算法学习地图",
+          url: "https:\/\/Houchenhao.github.io\/post\/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE\/",
+          description: "\r算法\r正在贬值的部分（“术”）： 手写代码的能力、默写标准解法的熟练度、应对无AI竞赛的刷题技巧。这部分正在被AI快速替代。 正在升值的部分（“道”）： 面对复杂问题时的拆解能力、对算法模型的场景匹配能力、对复杂度的权衡决策能力。这部分是AI难以替代的“人类壁垒”。 第一部分：基础数据结构——你的“工具箱”\r在任何复杂的策略之前，首先要识别出数据长什么样。这就像你要修理东西，先得知道手里拿的是扳手还是螺丝刀。\n数据结构 它长什么样？ 核心解决什么问题？ 看到什么场景用它？ 数组 \/ 链表 一串排着队的元素。 存储和遍历一组数据。 几乎是一切程序的基础。需要快速访问用数组，需要频繁插入删除用链 …",
+          cover: "https:\/\/Houchenhao.github.io\/images\/banner.jpg",
+        };
+      </script><script src="/js/insert_highlight.js" integrity="" crossorigin="anonymous" data-pjax ></script><script src="/js/tabs.js" integrity="" crossorigin="anonymous" data-pjax defer></script><script type="module" data-pjax>const PhotoSwipeLightbox = (await safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js", "sha384-DiL6M\/gG\u002bwmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF\/N6lrZi\/")).default;const initPswp = (gallery, children) => {
+          if (_$$(`${gallery} ${children}`).length > 0) {
+            new PhotoSwipeLightbox({
+              gallery,
+              children,pswpModule: () => safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8\u002boTJ7m3DfYEWX1fu1scuS4\u002bs")}).init();
+          }
+        }
+        const pswp = () => {
+          initPswp('.article-entry', 'a.article-gallery-item');
+          initPswp('.article-gallery', 'a.article-gallery-item');
+        }
+        pswp()
+      </script><script data-pjax>
+  var loadScript = (src, integrity) => {
+    const script = document.createElement('script');
+    script.src = src;
+    if (integrity) script.integrity = integrity;
+    script.crossOrigin = 'anonymous';
+    return script;
+  };
+  var commentConfigKeys = ['valine', 'waline', 'twikoo', 'gitalk', 'giscus', 'disqus', 'utterances'];
+  var commentConfig = {giscus: {
+      enable: true,
+      load: async () => {
+        const container = document.querySelector('.giscus-comment');
+        if (!container) return;
+        container.style.display = 'block';
+
+        
+        const existingScript = container.querySelector('script[src*="giscus.app/client.js"]');
+        if (existingScript) existingScript.remove();
+        const existingFrame = document.querySelector('iframe.giscus-frame');
+        if (existingFrame) existingFrame.remove();
+
+        
+        const giscusScript = document.createElement('script');
+        const domMode = document.documentElement.getAttribute("data-theme");
+        const defaultTheme = { dark: 'dark', light: 'light' };
+        const customTheme = {
+          light: 'light' ? 'light' : new URL('\/css\/giscus_reimu_light.min.1c9117ab13381ea50ad3571ab1e8b46d655010bd9c9ddacf0c43960b5e87c02f.css', window.location.origin).href,
+          dark: 'dark' ? 'dark' : new URL('\/css\/giscus_reimu_dark.min.deaee0543e38199843fc43db0413d7061075752e6dd6c12e0cf21c5ac334c5c3.css', window.location.origin).href
+        };
+        const hasGiscusCorsHeader = async (url) => {
+          if (!url) return false;
+          if (!url.startsWith('http')) return true; 
+          try {
+            let response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            if (response.status === 405) {
+              response = await fetch(url, { method: 'GET', cache: 'no-store' });
+            }
+            const allowOrigin = response.headers.get('access-control-allow-origin') || '';
+            return allowOrigin === '*' || allowOrigin.split(',').map(value => value.trim()).includes('https://giscus.app');
+          } catch {
+            return false;
+          }
+        };
+        let giscusTheme = defaultTheme;
+        const [darkCorsOk, lightCorsOk] = await Promise.all([
+          hasGiscusCorsHeader(customTheme.dark),
+          hasGiscusCorsHeader(customTheme.light)
+        ]);
+        if (darkCorsOk && lightCorsOk) {
+          giscusTheme = customTheme;
+        }
+
+        const docLang = document.documentElement.lang || 'en';
+        const langBase = docLang.split('-')[0];
+        const supportedLangs = ['ar', 'be', 'bg', 'ca', 'cs', 'da', 'de', 'en', 
+        'eo', 'es', 'eu', 'fa', 'fr', 'gr', 'hbs', 'he', 'hu', 'id', 'it', 'ja', 
+        'kh', 'ko', 'nl', 'pl', 'pt', 'ro', 'ru', 'th', 'tr', 'uk', 'uz', 'vi', 'zh-CN', 'zh-HK', 'zh-TW'];
+        const giscusLang = supportedLangs.includes(docLang) ? docLang : supportedLangs.includes(langBase) ? langBase : 'en';
+
+        giscusScript.src = 'https://giscus.app/client.js';
+        giscusScript.setAttribute('data-repo', 'Houchenhao\/Houchenhao.github.io');
+        giscusScript.setAttribute('data-repo-id', 'R_kgDOR2fqyQ');
+        giscusScript.setAttribute('data-category', 'Announcements');
+        giscusScript.setAttribute('data-category-id', 'DIC_kwDOR2fqyc4C5wlt');
+        giscusScript.setAttribute('data-mapping', '0');
+        giscusScript.setAttribute('data-strict', '0');
+        giscusScript.setAttribute('data-reactions-enabled', '1');
+        giscusScript.setAttribute('data-emit-metadata', '0');
+        giscusScript.setAttribute('data-input-position', 'bottom');
+        giscusScript.setAttribute('data-theme', domMode === 'dark' ? giscusTheme.dark : giscusTheme.light);
+        giscusScript.setAttribute('data-lang', giscusLang);
+        giscusScript.setAttribute('crossorigin', 'anonymous');
+        giscusScript.async = true;
+        container.appendChild(giscusScript);
+         const themeHandler = (e) => {
+          const isDark = e.detail.isDark;
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe || !iframe.contentWindow) {
+            document.body.removeEventListener('reimu:theme-set', themeHandler);
+            return;
+          }
+          iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: isDark ? giscusTheme.dark : giscusTheme.light } } }, 'https://giscus.app');
+        };
+        document.body.addEventListener('reimu:theme-set', themeHandler);
+      }
+    },};
+  commentConfig.enable = commentConfigKeys.some(key => commentConfig?.[key]?.enable);
+
+  var defaultComment = '';
+  if (commentConfig.enable) {
+    
+    var savedCommentType = localStorage.getItem('commentType');
+    
+    
+    if (savedCommentType) {
+      if (commentConfig[savedCommentType]?.enable) {
+        defaultComment = savedCommentType;
+      }
+    }
+    
+    
+    if (!defaultComment) {
+      var configDefault = 'giscus';
+      if (commentConfig[configDefault]?.enable) {
+        defaultComment = configDefault;
+      }
+    }
+    
+    
+    if (!defaultComment) {
+      defaultComment = commentConfigKeys.find(sys => commentConfig?.[sys]?.enable) || '';
+    }
+  }
+
+  function loadComments() {
+    if (!commentConfig.enable) return;
+    
+    const loadedComments = {
+      valine: false,
+      waline: false,
+      twikoo: false,
+      gitalk: false,
+      giscus: false
+    };
+
+    
+    const hideAllComments = () => {
+      const commentContainers = document.querySelectorAll('.comment');
+      commentContainers.forEach(container => {
+        container.style.display = 'none';
+      });
+    };
+
+    
+    const loadCommentSystem = (type) => {
+      if (loadedComments[type]) {
+        
+        document.querySelector(`.${type}-comment`).style.display = 'block';
+        return;
+      }
+
+      
+      commentConfig[type]?.load();
+      loadedComments[type] = true;
+    };
+
+    
+    const changeActiveCommentItems = (item) => {
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let i = 0; i < commentItems.length; i++) {
+        commentItems[i].classList.remove('active');
+      }
+      item.classList.add('active');
+
+      
+      const commentType = item.getAttribute('data-selector');
+
+      
+      hideAllComments();
+
+      
+      loadCommentSystem(commentType);
+    };
+
+    const commentInit = () => {
+      
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let item of commentItems) {
+        item.addEventListener('click', () => {
+          
+          const commentType = item.getAttribute('data-selector');
+          window.localStorage.setItem('commentType', commentType);
+          
+          changeActiveCommentItems(item);
+        });
+      }
+
+      
+      if (defaultComment) {
+        const defaultSelectorItem = document.querySelector(`[data-selector="${defaultComment}"]`);
+        if (!defaultSelectorItem) return;
+        defaultSelectorItem.style.display = 'block';
+        defaultSelectorItem.classList.add('active');
+        loadCommentSystem(defaultComment);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', commentInit);
+    } else {
+      commentInit();
+    }
+  };
+  loadComments();
+</script></div>
+</div><script
+    src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js"
+    
+    async
+    
+    
+    integrity="sha384-0M75wtSkhjIInv4coYlaJU83&#43;OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id&#43;S" crossorigin="anonymous"></script><script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (let registration of registrations) {
+          registration.unregister();
+        }
+      });
+    }
+  </script><script>
+  const reimuCopyright = String.raw`
+   ______     ______     __     __    __     __  __    
+  /\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+  \ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+   \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+    \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                    
+  `;
+  console.log(String.raw`%c ${reimuCopyright}`, "color: #ff5252;");
+  console.log(
+    "%c Theme.Reimu" + " %c https://github.com/D-Sketon/hugo-theme-reimu ",
+    "color: white; background: #ff5252; padding:5px 0;",
+    "padding:4px;border:1px solid #ff5252;",
+  );
+</script></body>
+</html>

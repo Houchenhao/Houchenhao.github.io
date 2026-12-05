@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>RCE on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/rce/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 09:05:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/rce/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>Webshell 与命令执行漏洞</title>
+      <link>https://Houchenhao.github.io/post/webshell%E4%B8%8E%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/</link>
+      <pubDate>Wed, 22 Apr 2026 09:05:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/webshell%E4%B8%8E%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/</guid>
+      <description>
+        <![CDATA[<h1>Webshell 与命令执行漏洞</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="webshell和命令执行">
+<a class="header-anchor" href="#webshell%e5%92%8c%e5%91%bd%e4%bb%a4%e6%89%a7%e8%a1%8c"></a>
+webshell和命令执行
+</h1><p><strong>命令执行</strong>指Web应用直接把用户输入的内容，当成了系统命令去执行</p>
+<p><strong>Webshell</strong> = 你在目标电脑上成功安装了一个“远程桌面”或“TeamViewer”，可以随时连上去，有个图形界面，随便操作</p>
+<h4 id="命令执行">
+<a class="header-anchor" href="#%e5%91%bd%e4%bb%a4%e6%89%a7%e8%a1%8c"></a>
+命令执行:
+</h4><p><img src="/images/image-20260407220251134.png" alt="image-20260407220251134"></p>
+<p><img src="/images/image-20260407220730973.png" alt="image-20260407220730973"></p>
+<p><strong>把「函数名」和「参数」分开传，从而绕过一些安全检查，最终还是执行恶意代码。</strong></p>
+<p><img src="/images/image-20260408210437530.png" alt="image-20260408210437530"></p>
+<p><img src="/images/image-20260408210445955.png" alt="image-20260408210445955"></p>
+<p><img src="/images/image-20260408210751012.png" alt="image-20260408210751012"></p>
+<table>
+  <thead>
+      <tr>
+          <th><code>system()</code></th>
+          <th><strong>操作系统命令</strong></th>
+          <th>反弹 shell、读文件、删文件</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p><img src="/images/image-20260408211120959.png" alt="image-20260408211120959"></p>
+<p><img src="/images/image-20260408211439091.png" alt="image-20260408211439091"></p>
+<p><img src="/images/image-20260408212031438.png" alt="image-20260408212031438"></p>
+<p><img src="/images/image-20260408212253560.png" alt="image-20260408212253560"></p>
+<p><img src="/images/image-20260408212443473.png" alt="image-20260408212443473"></p>
+<p><img src="/images/image-20260408212507829.png" alt="image-20260408212507829"></p>
+<p><img src="/images/image-20260408212541811.png" alt="image-20260408212541811"></p>
+<p><img src="/images/image-20260408212744682.png" alt="image-20260408212744682"></p>
+<p><img src="/images/image-20260408213050415.png" alt="image-20260408213050415"></p>
+<h1 id="webshell">
+<a class="header-anchor" href="#webshell"></a>
+webshell
+</h1><p><img src="/images/image-20260409185750030.png" alt="image-20260409185750030"></p>
+<p><img src="/images/image-20260409185836592.png" alt="image-20260409185836592"></p>
+<p><img src="/images/image-20260410083344036.png" alt="image-20260410083344036"></p>
+<p><img src="/images/image-20260410083437364.png" alt="image-20260410083437364"></p>
+<p><img src="/images/image-20260410084031816.png" alt="image-20260410084031816"></p>
+<p><img src="/images/image-20260410092736462.png" alt="image-20260410092736462"></p>
+<p><img src="/images/image-20260410093459685.png" alt="image-20260410093459685"></p>
+<p><img src="/images/image-20260410093518467.png" alt="image-20260410093518467"></p>
+<p><img src="/images/image-20260410094751411.png" alt="image-20260410094751411"></p>
+<p><img src="/images/image-20260410101611820.png" alt="image-20260410101611820"></p>
+<p><img src="/images/image-20260410102056641.png" alt="image-20260410102056641"></p>
+<p><img src="/images/image-20260410102305913.png" alt="image-20260410102305913"></p>
+<p><img src="/images/image-20260410102333723.png" alt="image-20260410102333723"></p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>Web安全</category>
+      
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GitHub Pages on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/github-pages/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:00:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/github-pages/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>博客搭建与更新流程（Hugo &#43; Git &#43; GitHub）</title>
+      <link>https://Houchenhao.github.io/post/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E4%B8%8E%E6%9B%B4%E6%96%B0%E6%B5%81%E7%A8%8B/</link>
+      <pubDate>Wed, 22 Apr 2026 08:00:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E4%B8%8E%E6%9B%B4%E6%96%B0%E6%B5%81%E7%A8%8B/</guid>
+      <description>
+        <![CDATA[<h1>博客搭建与更新流程（Hugo + Git + GitHub）</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="更新逻辑网站详情就不润色别的界面了哈哈哈有点懒">
+<a class="header-anchor" href="#%e6%9b%b4%e6%96%b0%e9%80%bb%e8%be%91%e7%bd%91%e7%ab%99%e8%af%a6%e6%83%85%e5%b0%b1%e4%b8%8d%e6%b6%a6%e8%89%b2%e5%88%ab%e7%9a%84%e7%95%8c%e9%9d%a2%e4%ba%86%e5%93%88%e5%93%88%e5%93%88%e6%9c%89%e7%82%b9%e6%87%92"></a>
+更新逻辑+网站详情（就不润色别的界面了哈哈哈有点懒）
+</h1><h2 id="网站采用hugogitgithub生成的一个自主经营的网站记录自己的学习">
+<a class="header-anchor" href="#%e7%bd%91%e7%ab%99%e9%87%87%e7%94%a8hugogitgithub%e7%94%9f%e6%88%90%e7%9a%84%e4%b8%80%e4%b8%aa%e8%87%aa%e4%b8%bb%e7%bb%8f%e8%90%a5%e7%9a%84%e7%bd%91%e7%ab%99%e8%ae%b0%e5%bd%95%e8%87%aa%e5%b7%b1%e7%9a%84%e5%ad%a6%e4%b9%a0"></a>
+网站采用hugo+git+github生成的一个自主经营的网站，记录自己的学习
+</h2><p><strong>Hugo（你的自动化印刷机）</strong></p>
+<ul>
+<li><strong>是什么：</strong> 一个<strong>静态网站生成器</strong>。它把你写好的 Markdown 文章（如 <code>my-first-post.md</code>）和你选的主题模板一瞬间“编译”成一整套完整的 HTML、CSS 文件。</li>
+<li><strong>作用：</strong> 让你不用手写网页代码，只管写文章就行。</li>
+<li><strong>工厂比喻：</strong> <strong>设计部+印刷车间</strong>。把文字和图片排版好，印成一本本精美的小册子（整个网站的文件）。</li>
+</ul>
+<p><strong>2. Git</strong></p>
+<ul>
+<li><strong>是什么：</strong> 一个<strong>分布式版本控制系统</strong>。它在你本地工作，记录你对所有文件每一次的修改（“谁、在什么时候、改了什么地方”）。</li>
+<li><strong>作用：</strong> 给项目存档，方便“时光倒流”，也是把本地文件推送到远程仓库的工具。</li>
+<li><strong>工厂比喻：</strong> <strong>档案室管理员</strong>。把印刷好的小册子按版本编号存档，并负责把最新版打包装箱，准备发往外地。</li>
+</ul>
+<p>**3. GitHub</p>
+<ul>
+<li><strong>是什么：</strong> 一个<strong>基于网页的代码托管平台</strong>。它接收你用 <code>git push</code> 推送上来的代码，并提供了一个公开的网址让别人能看到你的网站。</li>
+<li><strong>作用：</strong> 作为远程存储中心，通过 GitHub Pages 等服务把你的网站文件直接发布到公网。</li>
+<li><strong>工厂比喻：</strong> <strong>你的海外总仓库和临街商铺</strong>。管理员把打包好的箱子（git push）送到这里，然后直接拆箱上架，向全世界顾客展示。</li>
+</ul>
+<p>更新采用git命令：</p>
+<p>hugo
+cd public
+git add .
+git commit -m &ldquo;更新&rdquo;
+git push</p>
+<p>这是一个先把我的文本变成静态网站，然后保存草稿，最后上架的过程</p>
+<p>但是这样通常是不安全的在这个过程中.git文件也进入了暂存区这会导致<strong>git泄露</strong></p>
+<h1 id="博客文章上传指令">
+<a class="header-anchor" href="#%e5%8d%9a%e5%ae%a2%e6%96%87%e7%ab%a0%e4%b8%8a%e4%bc%a0%e6%8c%87%e4%bb%a4"></a>
+博客文章上传指令
+</h1><p>hugo
+cd public
+git add .
+git commit -m &ldquo;新增文章：文章标题&rdquo;
+git push</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>博客搭建</category>
+      
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>代理 on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/%E4%BB%A3%E7%90%86/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 09:15:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/%E4%BB%A3%E7%90%86/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>BurpSuite 代理配置与常见端口安全</title>
+      <link>https://Houchenhao.github.io/post/burpsuite%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%B8%B8%E8%A7%81%E7%AB%AF%E5%8F%A3/</link>
+      <pubDate>Wed, 22 Apr 2026 09:15:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/burpsuite%E4%BB%A3%E7%90%86%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%B8%B8%E8%A7%81%E7%AB%AF%E5%8F%A3/</guid>
+      <description>
+        <![CDATA[<h1>BurpSuite 代理配置与常见端口安全</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="burp代理配置以及默认端口详情">
+<a class="header-anchor" href="#burp%e4%bb%a3%e7%90%86%e9%85%8d%e7%bd%ae%e4%bb%a5%e5%8f%8a%e9%bb%98%e8%ae%a4%e7%ab%af%e5%8f%a3%e8%af%a6%e6%83%85"></a>
+burp代理配置以及默认端口详情
+</h1><h3 id="第一部分burp-suite-代理配置方法">
+<a class="header-anchor" href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86burp-suite-%e4%bb%a3%e7%90%86%e9%85%8d%e7%bd%ae%e6%96%b9%e6%b3%95"></a>
+第一部分：Burp Suite 代理配置方法
+</h3><p>这本质上是让浏览器和服务器之间的流量，先去 Burp Suite 那里“绕个路”，这样 Burp 才能把数据包拦下来给你看、让你改。配置方法主要有三种，我们按常用程度来讲：</p>
+<hr>
+<p><strong>1. 浏览器代理（最常用，适合挖洞和做 Web 题）</strong>
+这是你现阶段上手最直接的方式，<strong>一定要亲手配一遍</strong>。</p>
+<p><strong>操作很简单，就是两步：</strong></p>
+<ul>
+<li><strong>第一步（Burp 这边）：</strong> 打开 Burp，进 <code>Proxy</code> -&gt; <code>Options</code>。看 <code>Proxy Listeners</code> 这个框。默认会有一条 <code>127.0.0.1:8080</code> 的记录，看它状态是不是 <code>Running</code>（运行中）。地址 <code>127.0.0.1</code> 只监听来自你本机的流量，是很安全的做法。</li>
+<li><strong>第二步（浏览器这边）：</strong> 你需要一个浏览器插件来方便地切换代理，强烈推荐 <strong>FoxyProxy</strong> 或 <strong>SwitchyOmega</strong>。装好后，新建一个代理情景，参数照着填：
+<ul>
+<li><strong>代理协议：</strong> HTTP</li>
+<li><strong>代理地址：</strong> <code>127.0.0.1</code></li>
+<li><strong>代理端口：</strong> <code>8080</code>
+然后把这个情景应用上就行了。</li>
+</ul>
+</li>
+</ul>
+<p><strong>关于 HTTPS 的关键一步（必做）：</strong>
+当你访问 <code>https://</code> 的网站时，浏览器会报“连接不安全”，这是正常的，因为 Burp 是“中间人”。你需要：</p>
+<ol>
+<li>浏览器代理开着的情况下，访问 <code>http://burp</code>。</li>
+<li>点右上角的 <code>CA Certificate</code>，下载 Burp 的证书。</li>
+<li>把这个证书导入到你浏览器的“受信任的根证书颁发机构”里。
+做完这步，HTTPS 流量就能正常抓取了。</li>
+</ol>
+<hr>
+<p><strong>2. 系统全局代理</strong>
+在电脑的“网络和Internet设置”里，手动把 HTTP 和 HTTPS 代理都设为 <code>127.0.0.1:8080</code>。这个方法会让电脑上几乎所有支持代理的程序都走 Burp。</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>工具实战</category>
+      
+    </item>
+    
+  </channel>
+</rss>

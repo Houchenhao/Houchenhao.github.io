@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GitHack on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/githack/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:05:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/githack/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>源码泄露专题：Git / SVN / Hg 泄露原理与恢复利用</title>
+      <link>https://Houchenhao.github.io/post/%E6%BA%90%E7%A0%81%E6%B3%84%E9%9C%B2%E4%B8%93%E9%A2%98-git-svn-hg/</link>
+      <pubDate>Wed, 22 Apr 2026 08:05:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/%E6%BA%90%E7%A0%81%E6%B3%84%E9%9C%B2%E4%B8%93%E9%A2%98-git-svn-hg/</guid>
+      <description>
+        <![CDATA[<h1>源码泄露专题：Git / SVN / Hg 泄露原理与恢复利用</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h3 id="一git-泄露是什么">
+<a class="header-anchor" href="#%e4%b8%80git-%e6%b3%84%e9%9c%b2%e6%98%af%e4%bb%80%e4%b9%88"></a>
+一、Git 泄露是什么？
+</h3><p><strong>一句话：服务器上应该被隐藏的 <code>.git</code> 文件夹，被不小心公开了，任何人都能通过网络直接访问。</strong></p>
+<p>就像你把家里的 <strong>钥匙</strong> 忘在了门垫下面，谁路过都能捡起来开门。</p>
+<hr>
+<h3 id="二git-文件夹里到底有什么为什么它这么重要">
+<a class="header-anchor" href="#%e4%ba%8cgit-%e6%96%87%e4%bb%b6%e5%a4%b9%e9%87%8c%e5%88%b0%e5%ba%95%e6%9c%89%e4%bb%80%e4%b9%88%e4%b8%ba%e4%bb%80%e4%b9%88%e5%ae%83%e8%bf%99%e4%b9%88%e9%87%8d%e8%a6%81"></a>
+二、<code>.git</code> 文件夹里到底有什么？为什么它这么重要？
+</h3><p><code>.git</code> 文件夹是 <strong>Git 的灵魂</strong>，它保存着整个项目的 <strong>完整版本历史记忆</strong>。</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">里面有什么</th>
+          <th style="text-align: left">记录了什么</th>
+          <th style="text-align: left">通俗理解</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong>所有历史版本的完整快照</strong></td>
+          <td style="text-align: left">从项目创建到现在的每一次 <code>commit</code>，所有文件的完整内容</td>
+          <td style="text-align: left">就像一台时光机，保存着你写文章时<strong>每一个时刻的完整草稿</strong></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>所有修改记录</strong></td>
+          <td style="text-align: left">谁在什么时候做了什么修改，包括被删除的内容</td>
+          <td style="text-align: left">就像 Word 文档的“修订记录”，但永远删不掉</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>所有分支、标签、暂存</strong></td>
+          <td style="text-align: left">所有分支、tag、stash 等临时保存的内容</td>
+          <td style="text-align: left">包括那些你没正式提交、只是临时暂存的草稿</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>关键点：即使你把一句密码从代码里删了，并提交了一个“删除密码”的新版本，<code>.git</code> 仍然完整保留着“你曾经在这行写过密码”这个事实。</strong></p>
+<hr>
+<h3 id="三为什么-git-泄露很危险">
+<a class="header-anchor" href="#%e4%b8%89%e4%b8%ba%e4%bb%80%e4%b9%88-git-%e6%b3%84%e9%9c%b2%e5%be%88%e5%8d%b1%e9%99%a9"></a>
+三、为什么 <code>.git</code> 泄露很危险？
+</h3><p>因为别人拿到 <code>.git</code> 文件夹后，就能用工具（比如 <code>GitHack</code>）在本地 <strong>完整重建你的整个项目</strong>，包括：</p>
+<ol>
+<li><strong>所有历史版本的源码</strong>——就像拿到了你网站的所有源代码，可以一行行分析找漏洞</li>
+<li><strong>所有曾经存在过又被删除的内容</strong>——你删除的数据库密码、API 密钥、内网地址，全都会暴露</li>
+<li><strong>所有临时暂存的草稿</strong>——你 stash 起来忘了清理的敏感信息</li>
+<li><strong>项目的完整演进过程</strong>——从最初的雏形到最新的版本，每一步改动都一览无余</li>
+</ol>
+<p><strong>关键在第 2 步和第 3 步。</strong></p>
+<p>当你运行 <code>hugo</code> 后，<code>public</code> 文件夹里不仅有你博客的 HTML、CSS 等文件，还会<strong>包含你之前已经初始化好的 <code>.git</code> 文件夹</strong>（因为 <code>public</code> 文件夹本身也是一个 Git 仓库）。</p>
+<p>而你执行的 <code>git add .</code>，这个 <code>.</code> 代表“当前目录下的所有内容”。它会无差别地把 <code>public</code> 文件夹里的所有东西——包括那个隐藏的 <code>.git</code> 文件夹本身——都加入 Git 的暂存区。</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>Web安全</category>
+      
+    </item>
+    
+  </channel>
+</rss>

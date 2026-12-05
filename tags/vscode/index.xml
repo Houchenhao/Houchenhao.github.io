@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>VSCode on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/vscode/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:35:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/vscode/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>代码编译原理与开发环境（从源码到 CPU 执行）</title>
+      <link>https://Houchenhao.github.io/post/%E4%BB%A3%E7%A0%81%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E4%B8%8E%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/</link>
+      <pubDate>Wed, 22 Apr 2026 08:35:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/%E4%BB%A3%E7%A0%81%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E4%B8%8E%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/</guid>
+      <description>
+        <![CDATA[<h1>代码编译原理与开发环境（从源码到 CPU 执行）</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h2 id="vscode代码视角">
+<a class="header-anchor" href="#vscode%e4%bb%a3%e7%a0%81%e8%a7%86%e8%a7%92"></a>
+VScode/代码视角
+</h2><p><strong>编译器gcc xxx.c -o xxx.exe</strong></p>
+<p><strong>./xxx.exe</strong></p>
+<p><strong>如果不想手动调用可以vscode配置json</strong></p>
+<p>task.json自动帮你调用编译器,默认终端</p>
+<p>.json是一种数据格式{变量名：变量值}</p>
+<p><code>{</code>
+<code>&quot;version&quot;: &quot;2.0.0&quot;,</code>
+<code>&quot;tasks&quot;: [</code>
+<code>{</code>
+<code>&quot;label&quot;: &quot;Build and Run C&quot;,  </code>&ldquo;type&rdquo;: &ldquo;shell&rdquo;,<code> </code>&ldquo;command&rdquo;: &ldquo;gcc&rdquo;,      <br>
+<code>&quot;args&quot;: [</code>
+<code>&quot;${file}&quot;,                </code>&quot;-o&quot;,                 <br>
+<code>&quot;${fileDirname}/${fileBasenameNoExtension}.exe&quot;,  </code>&quot;&amp;&amp;&quot;,                    <br>
+<code>&quot;${fileDirname}/${fileBasenameNoExtension}.exe&quot;  </code>],<code> </code>&ldquo;group&rdquo;: {<code> </code>&ldquo;kind&rdquo;: &ldquo;build&rdquo;,<code> </code>&ldquo;isDefault&rdquo;: true      <br>
+<code>},</code>
+<code>&quot;presentation&quot;: {</code>
+<code>&quot;reveal&quot;: &quot;always&quot;          </code>}<code> </code>}<code> </code>]<code> </code>}`</p>
+<p>汇编语言</p>
+<p><strong>汇编语言存在的意义：</strong></p>
+<ol>
+<li><strong>必要的中介</strong>：人无法直接写二进制，但需要控制硬件</li>
+<li><strong>精确控制</strong>：在需要时能操控每个CPU细节</li>
+<li><strong>性能极致</strong>：手工优化能达到编译器做不到的效果</li>
+<li><strong>理解基础</strong>：学习汇编才能真正理解计算机</li>
+<li><strong>逆向工程</strong>：分析恶意软件、漏洞挖掘必须懂</li>
+<li><strong>系统开发</strong>：操作系统、驱动、嵌入式离不开</li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">特性</th>
+          <th style="text-align: left">编译型</th>
+          <th style="text-align: left">解释型</th>
+          <th style="text-align: left">混合型</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong>代表语言</strong></td>
+          <td style="text-align: left">C、C++、Go、Rust、Swift、Pascal、Fortran</td>
+          <td style="text-align: left">Python、JavaScript、PHP、Ruby、Perl、Bash</td>
+          <td style="text-align: left">Java、C#、Kotlin、Scala、Groovy</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>执行速度</strong></td>
+          <td style="text-align: left">⚡ 极快</td>
+          <td style="text-align: left">🐢 较慢</td>
+          <td style="text-align: left">🚀 快</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>开发速度</strong></td>
+          <td style="text-align: left">🐢 较慢</td>
+          <td style="text-align: left">⚡ 极快</td>
+          <td style="text-align: left">🚀 快</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>跨平台性</strong></td>
+          <td style="text-align: left">❌ 差</td>
+          <td style="text-align: left">✅ 好</td>
+          <td style="text-align: left">✅ 好</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>内存管理</strong></td>
+          <td style="text-align: left">手动</td>
+          <td style="text-align: left">自动</td>
+          <td style="text-align: left">自动</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>学习曲线</strong></td>
+          <td style="text-align: left">陡峭</td>
+          <td style="text-align: left">平缓</td>
+          <td style="text-align: left">中等</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>调试难度</strong></td>
+          <td style="text-align: left">难</td>
+          <td style="text-align: left">易</td>
+          <td style="text-align: left">中等</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>典型应用</strong></td>
+          <td style="text-align: left">系统软件</td>
+          <td style="text-align: left">脚本工具</td>
+          <td style="text-align: left">企业应用</td>
+      </tr>
+  </tbody>
+</table>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">你要做什么</th>
+          <th style="text-align: left">用哪个面板</th>
+          <th style="text-align: left">为什么</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">手动编译C程序</td>
+          <td style="text-align: left"><strong>终端</strong></td>
+          <td style="text-align: left">要输入<code>gcc</code>命令</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">运行程序</td>
+          <td style="text-align: left"><strong>终端</strong></td>
+          <td style="text-align: left">要看程序输出</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">找代码Bug</td>
+          <td style="text-align: left"><strong>调试控制台</strong></td>
+          <td style="text-align: left">要看变量值、执行流程，F5</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">看插件为什么报错</td>
+          <td style="text-align: left"><strong>输出</strong></td>
+          <td style="text-align: left">有详细日志</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">运行网页服务</td>
+          <td style="text-align: left"><strong>端口</strong></td>
+          <td style="text-align: left">要管理网络端</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="源代码--编译汇编--机器码--加载到内存--cpu执行--结果写回">
+<a class="header-anchor" href="#%e6%ba%90%e4%bb%a3%e7%a0%81--%e7%bc%96%e8%af%91%e6%b1%87%e7%bc%96--%e6%9c%ba%e5%99%a8%e7%a0%81--%e5%8a%a0%e8%bd%bd%e5%88%b0%e5%86%85%e5%ad%98--cpu%e6%89%a7%e8%a1%8c--%e7%bb%93%e6%9e%9c%e5%86%99%e5%9b%9e"></a>
+源代码 → 编译/汇编 → 机器码 → 加载到内存 → CPU执行 → 结果写回
+</h2><p><strong>a+b</strong></p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>计算机基础</category>
+      
+    </item>
+    
+  </channel>
+</rss>

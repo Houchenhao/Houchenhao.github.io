@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>网络排查 on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E6%9F%A5/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:50:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E6%9F%A5/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>Windows 常用网络命令</title>
+      <link>https://Houchenhao.github.io/post/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4/</link>
+      <pubDate>Wed, 22 Apr 2026 08:50:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4/</guid>
+      <description>
+        <![CDATA[<h1>Windows 常用网络命令</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="windows指令">
+<a class="header-anchor" href="#windows%e6%8c%87%e4%bb%a4"></a>
+windows指令
+</h1><p><strong>msinfo32</strong>   查看BIOS版本，主板型号，已安装驱动列表</p>
+<p><strong>dxdiag</strong>   运行 <code>dxdiag</code> → “显示”选项卡查看显存大小、驱动日期；运行 3D 加速测试</p>
+<p>wmic   wmic cpu get name → 显示 CPU 型号
+wmic diskdrive get serialnumber → 获取硬盘序列号</p>
+<p><strong>systeminfo</strong>   显示 OS 版本、安装补丁、网卡配置等</p>
+<p>示例：命令行输入 systeminfo | find &ldquo;系统启动时间&rdquo; → 查看本次开机时长</p>
+<p><strong>ipconfig</strong>   ipconfig /all → 显示所有网卡的 MAC 地址、DHCP 状态</p>
+<p>ipconfig /release + ipconfig /renew → 手动释放并重新获取 IP（适用于 DHCP 网络）</p>
+<p>ipconfig /flushdns → 清空 DNS 缓存，解决网页解析错误</p>
+<h6 id="ping---网络连通性与延迟测试">
+<a class="header-anchor" href="#ping---%e7%bd%91%e7%bb%9c%e8%bf%9e%e9%80%9a%e6%80%a7%e4%b8%8e%e5%bb%b6%e8%bf%9f%e6%b5%8b%e8%af%95"></a>
+<code>ping</code> - 网络连通性与延迟测试
+</h6><p>示例：<code>ping -t baidu.com</code> → 持续 ping 直到手动停止（Ctrl+C），用于观察丢包率
+<code>ping -n 20 -l 1400 192.168.1.1</code> → 发送 20 个 1400 字节包到网关，测试大包传输</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>操作系统</category>
+      
+    </item>
+    
+  </channel>
+</rss>

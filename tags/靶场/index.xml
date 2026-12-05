@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>靶场 on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/%E9%9D%B6%E5%9C%BA/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 08:15:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/%E9%9D%B6%E5%9C%BA/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>虚拟机与靶场环境搭建（Kali / phpStudy / FTP）</title>
+      <link>https://Houchenhao.github.io/post/%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%B8%8E%E9%9D%B6%E5%9C%BA%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/</link>
+      <pubDate>Wed, 22 Apr 2026 08:15:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%B8%8E%E9%9D%B6%E5%9C%BA%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/</guid>
+      <description>
+        <![CDATA[<h1>虚拟机与靶场环境搭建（Kali / phpStudy / FTP）</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="虚拟机知识">
+<a class="header-anchor" href="#%e8%99%9a%e6%8b%9f%e6%9c%ba%e7%9f%a5%e8%af%86"></a>
+虚拟机知识
+</h1><h2 id="kali-linux虚拟机需要iso镜像文件因为需要个性化配置自动创建了一个vmdk空白磁盘文件然后通过iso配置">
+<a class="header-anchor" href="#kali-linux%e8%99%9a%e6%8b%9f%e6%9c%ba%e9%9c%80%e8%a6%81iso%e9%95%9c%e5%83%8f%e6%96%87%e4%bb%b6%e5%9b%a0%e4%b8%ba%e9%9c%80%e8%a6%81%e4%b8%aa%e6%80%a7%e5%8c%96%e9%85%8d%e7%bd%ae%e8%87%aa%e5%8a%a8%e5%88%9b%e5%bb%ba%e4%ba%86%e4%b8%80%e4%b8%aavmdk%e7%a9%ba%e7%99%bd%e7%a3%81%e7%9b%98%e6%96%87%e4%bb%b6%e7%84%b6%e5%90%8e%e9%80%9a%e8%bf%87iso%e9%85%8d%e7%bd%ae"></a>
+kali linux虚拟机需要iso镜像文件，因为需要个性化配置，自动创建了一个vmdk空白磁盘文件，然后通过iso配置
+</h2><h2 id="但是靶机不需要可视化图像因此不需要iso镜像文件只需要更换磁盘文件即可直接把别人修改好的vmdk文件拿来用">
+<a class="header-anchor" href="#%e4%bd%86%e6%98%af%e9%9d%b6%e6%9c%ba%e4%b8%8d%e9%9c%80%e8%a6%81%e5%8f%af%e8%a7%86%e5%8c%96%e5%9b%be%e5%83%8f%e5%9b%a0%e6%ad%a4%e4%b8%8d%e9%9c%80%e8%a6%81iso%e9%95%9c%e5%83%8f%e6%96%87%e4%bb%b6%e5%8f%aa%e9%9c%80%e8%a6%81%e6%9b%b4%e6%8d%a2%e7%a3%81%e7%9b%98%e6%96%87%e4%bb%b6%e5%8d%b3%e5%8f%af%e7%9b%b4%e6%8e%a5%e6%8a%8a%e5%88%ab%e4%ba%ba%e4%bf%ae%e6%94%b9%e5%a5%bd%e7%9a%84vmdk%e6%96%87%e4%bb%b6%e6%8b%bf%e6%9d%a5%e7%94%a8"></a>
+但是靶机不需要可视化图像因此不需要iso镜像文件，只需要更换磁盘文件即可，直接把别人修改好的vmdk文件拿来用
+</h2><h2 id="镜像就相当于克隆出了一个系统">
+<a class="header-anchor" href="#%e9%95%9c%e5%83%8f%e5%b0%b1%e7%9b%b8%e5%bd%93%e4%ba%8e%e5%85%8b%e9%9a%86%e5%87%ba%e4%ba%86%e4%b8%80%e4%b8%aa%e7%b3%bb%e7%bb%9f"></a>
+镜像就相当于克隆出了一个系统
+</h2><h2 id="处理器cpu">
+<a class="header-anchor" href="#%e5%a4%84%e7%90%86%e5%99%a8cpu"></a>
+处理器CPU
+</h2><p><strong>处理器相当于公司大楼数量，内核相当于大楼里的员工，内核总数就是总员工数</strong></p>
+<p><strong>内核是真正的干活计算单元，一个核心最多只能感一件事，多个核心就能干多件事，来提升效率</strong></p>
+<h2 id="硬盘">
+<a class="header-anchor" href="#%e7%a1%ac%e7%9b%98"></a>
+硬盘
+</h2><p><strong>硬盘装有系统，文件，软件(可以发挥功能的文件</strong></p>
+<p><strong>整理文件碎片是把文件放连续便于读取</strong></p>
+<p><strong>接口从慢到快有IDE,SATA,M.2，接口就是用来把磁盘上的文件呈现给人类，相当于连接口，翻译官</strong></p>
+<p>等同电源接口，USB接口(和端口意思很像)</p>
+<ul>
+<li><strong>物理硬件</strong> = <strong>硬盘</strong>（负责永久存储）</li>
+<li><strong>操作系统显示</strong> = <strong>C盘/D盘</strong>（硬盘上的分区）</li>
+<li><strong>数据中转站</strong> = <strong>内存</strong>（负责临时存放正在运行的数据）</li>
+<li>数据要拿到内存中去处理</li>
+</ul>
+<h2 id="cddvdide">
+<a class="header-anchor" href="#cddvdide"></a>
+CD/DVD(IDE)
+</h2><p><strong>DVD是光盘，CD/DVD(IDE)等于虚拟机的光驱</strong></p>
+<p><strong>除此之外还有CD光盘，游戏机光盘</strong></p>
+<p><strong>光盘只是可读，而硬盘可读可写</strong></p>
+<p><strong>在装虚拟机时需要从物理光盘或者iso镜像文件(等价于光盘)</strong></p>
+<p><strong>可以说硬盘是家，光盘是快递，光驱是快递员，虚拟机接受了光盘里的信息后，光盘实际上就没用了</strong></p>
+<p><strong>旧版仿真针对的是老系统，把先进的光驱伪装一下让老系统认识</strong></p>
+<h2 id="网络适配器">
+<a class="header-anchor" href="#%e7%bd%91%e7%bb%9c%e9%80%82%e9%85%8d%e5%99%a8"></a>
+网络适配器
+</h2><p><strong>桥接模式，在主机旁边独立租房，有自己的ip，和主机是邻居，能被局域网其他设备看到</strong></p>
+<p><strong>NAT模式，和主机住在了一起里面，别人看不到</strong></p>
+<p><strong>仅主机模式，只和主机关进小黑屋，能和主机交流也能和住进黑屋里的别的虚拟机交流，但是不能上网</strong></p>
+<p><strong>LAN区段，建立一个微信群，只有群里的虚拟机才能看到</strong></p>
+<h2 id="网卡">
+<a class="header-anchor" href="#%e7%bd%91%e5%8d%a1"></a>
+网卡
+</h2><p><strong>网卡是房子的门，WIFI是看不见的无线门，mac是身份证号，ip是门牌号，端口是房子里各个物品的连接口</strong></p>
+<p><strong>监视器就是显示器，声卡是用于发出声音的硬件</strong></p>
+<p><strong>虚拟机引擎用于加速</strong></p>
+<h2 id="拖拽传文件">
+<a class="header-anchor" href="#%e6%8b%96%e6%8b%bd%e4%bc%a0%e6%96%87%e4%bb%b6"></a>
+拖拽传文件
+</h2><p>纠缠了我好久的文件从物理机到虚拟机我终于解决了，直接ctrl+c和ctrl+v就进去了，或者使用winSCP利用ssh服务连接上，拖拽功能随VM版本变化而稳定性不同，拖拽关闭可以增强安全性，拖拽可能会成为攻击的通道·！！！完美解决哈哈哈</p>
+<p>拖拽漏洞实例：CVE-2016-7461利用拖拽功能内存越界访问，恶意程序释放出来</p>
+<p>CVE-2017-4901:漏洞的利用代码公开，恶意代码逃逸</p>
+<p>CVE-2025-22247:普通用户触发不安全文件操作</p>
+<h2 id="处理phpstudy遇到的问题">
+<a class="header-anchor" href="#%e5%a4%84%e7%90%86phpstudy%e9%81%87%e5%88%b0%e7%9a%84%e9%97%ae%e9%a2%98"></a>
+<strong>处理phpstudy遇到的问题</strong>
+</h2><p><strong>修改数据库名字，配置网站域名和php版本</strong></p>
+<p><strong>首先就是网站建立时的版本，越低越好</strong></p>
+<p><strong>其次在建立网站时要找好路径，比如路径在WWW的话，域名为localhost，那我想要进入靶场网站，直接输入https://localhost.sqli-labs-master就可以了</strong></p>
+<p><strong>再者就是需要修改PHP的默认密码</strong></p>
+<p><strong>D:\phpstudy_pro\WWW\sqli-labs-master\sql-connections\db-creds.inc</strong></p>
+<pre tabindex="0"><code>$dbpass = &#39;新密码&#39;
+</code></pre><p><strong>在这个文件中修改即可，修改后就修改了默认密码这样就可以直接连接数据库，否则无法直接连接，PHP也无法工作</strong></p>
+<p><strong>建立在网站上的语言有后端语言PHP,Rudy,JavaScript,Java,ASP.NET,Python等，攻击者利用相应的后端语言编写木马种在网站文件系统当中</strong></p>
+<p><strong>数据库实际上并不是完全意义上的仓库，而是一套数据管理系统，而库需要自己创建就像在文件夹里创建文件，在数据库里按照mysql的规定创建表和填写数据</strong></p>
+<p><strong>FTP用来传文件</strong></p>
+<h3 id="第一步在公司电脑上开启-ftp-服务">
+<a class="header-anchor" href="#%e7%ac%ac%e4%b8%80%e6%ad%a5%e5%9c%a8%e5%85%ac%e5%8f%b8%e7%94%b5%e8%84%91%e4%b8%8a%e5%bc%80%e5%90%af-ftp-%e6%9c%8d%e5%8a%a1"></a>
+第一步：在公司电脑上开启 FTP 服务
+</h3><p>小王在你的公司电脑上安装并启动 <strong>FTP 服务器软件</strong>（比如 FileZilla Server），然后设置：</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>环境搭建</category>
+      
+    </item>
+    
+  </channel>
+</rss>

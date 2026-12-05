@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>CTF on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/categories/ctf/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 09:10:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/categories/ctf/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>CTF Misc 笔记：Vim 缓存文件泄露</title>
+      <link>https://Houchenhao.github.io/post/ctf-misc%E7%AC%94%E8%AE%B0-vim%E7%BC%93%E5%AD%98%E6%96%87%E4%BB%B6/</link>
+      <pubDate>Wed, 22 Apr 2026 09:10:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/ctf-misc%E7%AC%94%E8%AE%B0-vim%E7%BC%93%E5%AD%98%E6%96%87%E4%BB%B6/</guid>
+      <description>
+        <![CDATA[<h1>CTF Misc 笔记：Vim 缓存文件泄露</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="misc">
+<a class="header-anchor" href="#misc"></a>
+misc
+</h1><p><img src="/images/image-20260410213010961.png" alt="image-20260410213010961"></p>
+<h1 id="1-vim-的缓存文件命名规则">
+<a class="header-anchor" href="#1-vim-%e7%9a%84%e7%bc%93%e5%ad%98%e6%96%87%e4%bb%b6%e5%91%bd%e5%90%8d%e8%a7%84%e5%88%99"></a>
+1. Vim 的缓存文件命名规则
+</h1><p>当你用 <code>vim index.php</code> 编辑文件时，为了防崩溃，Vim 会创建一个<strong>交换文件</strong>来实时保存你的修改。命名规则是：</p>
+<blockquote>
+<p><strong><code>.原文件名.扩展名</code></strong></p>
+</blockquote>
+<p>其中，扩展名的循环顺序是：</p>
+<ul>
+<li>第一次：<code>.index.php.swp</code></li>
+<li>第二次：<code>.index.php.swo</code></li>
+<li>第三次：<code>.index.php.swn</code></li>
+<li>第四次：<code>.index.php.swm</code></li>
+<li>以此类推，依次使用 <strong>s w p o n m</strong> 这几个字母。</li>
+</ul>
+<p>如果这四个都用完了，Vim 会继续往后用 <code>.swa</code>, <code>.swb</code> 等。</p>
+<p><strong>但现实渗透中，遇到前两个（.swp, .swo）和 .bak 文件最常见。</strong> 因为很少有人会崩溃四次以上还留着这些文件。</p>
+<h1 id="解决">
+<a class="header-anchor" href="#%e8%a7%a3%e5%86%b3"></a>
+解决
+</h1><p>用代码编辑器（比如 VS Code）来恢复，思路很简单，就是<strong>只提取出文本部分，丢掉那些 Vim 的元数据</strong>。</p>
+<h3 id="方法一直接拖进去最简单有效">
+<a class="header-anchor" href="#%e6%96%b9%e6%b3%95%e4%b8%80%e7%9b%b4%e6%8e%a5%e6%8b%96%e8%bf%9b%e5%8e%bb%e6%9c%80%e7%ae%80%e5%8d%95%e6%9c%89%e6%95%88"></a>
+方法一：直接拖进去（最简单有效）
+</h3><p>直接把 <code>.index.php.swp</code> 文件拖进 VS Code 或 Sublime Text。</p>
+<p>你会看到大片乱码，但纯文本的 PHP 代码会散落在其中，通常集中在文件的中后部。直接把可读的代码部分一行行复制出来就行。</p>
+<h3 id="方法二用-strings-命令提取更快更干净">
+<a class="header-anchor" href="#%e6%96%b9%e6%b3%95%e4%ba%8c%e7%94%a8-strings-%e5%91%bd%e4%bb%a4%e6%8f%90%e5%8f%96%e6%9b%b4%e5%bf%ab%e6%9b%b4%e5%b9%b2%e5%87%80"></a>
+方法二：用 <code>strings</code> 命令提取（更快更干净）
+</h3><p>这是 Linux 自带的工具，专门从二进制文件中提取可打印字符，特别适合你现在的情况。</p>
+<ol>
+<li>
+<p>在文件所在目录打开终端</p>
+</li>
+<li>
+<p>运行命令：</p>
+<p>bash</p>
+<pre tabindex="0"><code>strings .index.php.swp &gt; index.php
+</code></pre></li>
+<li>
+<p>完成后，目录下会生成一个 <code>index.php</code>，用代码编辑器打开它，里面就是提取出的纯文本源码。</p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>CTF</category>
+      
+    </item>
+    
+  </channel>
+</rss>

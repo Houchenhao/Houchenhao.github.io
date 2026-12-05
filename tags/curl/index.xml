@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Curl on 我的个人博客</title>
+    <link>https://Houchenhao.github.io/tags/curl/</link>
+    <description>Recent content from 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>3405944767@qq.com (Houchenhao)</managingEditor>
+    <webMaster>3405944767@qq.com (Houchenhao)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Wed, 22 Apr 2026 09:20:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://Houchenhao.github.io/tags/curl/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>Curl 使用指南：从请求结构到 CTF 常用参数</title>
+      <link>https://Houchenhao.github.io/post/curl%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</link>
+      <pubDate>Wed, 22 Apr 2026 09:20:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/curl%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</guid>
+      <description>
+        <![CDATA[<h1>Curl 使用指南：从请求结构到 CTF 常用参数</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="curl">
+<a class="header-anchor" href="#curl"></a>
+Curl
+</h1><pre tabindex="0"><code>curl challenge-801aa09cb1ad910e.sandbox.ctfhub.com:10800/.index.php.swp -o -
+</code></pre><table>
+  <thead>
+      <tr>
+          <th style="text-align: left">部分</th>
+          <th style="text-align: left">含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><code>curl</code></td>
+          <td style="text-align: left">发起 HTTP 请求的工具</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>challenge-...ctfhub.com:10800</code></td>
+          <td style="text-align: left">目标地址，端口 10800</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>/.index.php.swp</code></td>
+          <td style="text-align: left">请求路径，正是 Vim 缓存文件</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><code>-o -</code></td>
+          <td style="text-align: left"><strong>把下载的内容直接输出到终端屏幕</strong>（<code>-o</code> 指定输出，<code>-</code> 代表标准输出）</td>
+      </tr>
+  </tbody>
+</table>
+<p>所以整条命令的意思是：<strong>从 CTF 环境下载 <code>.index.php.swp</code> 文件，并把内容直接打印在终端里</strong>。这样你就能立刻看到里面有没有源码，不用再去文件管理器里打开。</p>
+<hr>
+<h3 id="curl-是干嘛的">
+<a class="header-anchor" href="#curl-%e6%98%af%e5%b9%b2%e5%98%9b%e7%9a%84"></a>
+curl 是干嘛的？
+</h3><p><code>curl</code> 是一个<strong>命令行下的 HTTP 客户端</strong>，你可以把它理解成“终端的浏览器”。它不发请求时就在那待着，你一敲命令，它就向指定 URL 发请求，然后把服务器返回的内容原样显示出来或保存下来。</p>
+<p>它在 CTF 和渗透测试里主要有三个用途：</p>
+<ol>
+<li><strong>快速验证</strong>：马上知道某个 URL 能不能访问、返回了啥。</li>
+<li><strong>下载文件</strong>：尤其适合远程服务器没有图形界面时。</li>
+<li><strong>测试漏洞</strong>：手动构造各种奇怪的请求（改请求头、改方法、带 Cookie），看服务器什么反应。</li>
+</ol>
+<hr>
+<h3 id="常见-curl-指令有哪些">
+<a class="header-anchor" href="#%e5%b8%b8%e8%a7%81-curl-%e6%8c%87%e4%bb%a4%e6%9c%89%e5%93%aa%e4%ba%9b"></a>
+常见 curl 指令有哪些？
+</h3><p><strong>基础请求</strong></p>
+<p>bash</p>
+<pre tabindex="0"><code>curl http://example.com           # 发起 GET 请求，显示返回内容
+curl -I http://example.com        # 只显示响应头（HTTP Headers）
+curl -v http://example.com        # 显示完整通信过程（请求头+响应头+内容）
+</code></pre><p><strong>下载与输出</strong></p>
+        
+        <hr><p>本文2026-04-22首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-22</p>]]>
+      </description>
+      
+        <category>工具实战</category>
+      
+    </item>
+    
+  </channel>
+</rss>
