@@ -154,6 +154,72 @@ T这些选项可用于枚举后端数据库管理系统的信息、结构和数�
     
 
     <item>
+      <title>.htaccess 配置详解与渗透实战意义</title>
+      <link>https://Houchenhao.github.io/post/htaccess%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3/</link>
+      <pubDate>Sun, 31 May 2026 09:25:00 &#43;0800</pubDate>
+      <author>3405944767@qq.com (Houchenhao)</author>
+      <guid>https://Houchenhao.github.io/post/htaccess%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3/</guid>
+      <description>
+        <![CDATA[<h1>.htaccess 配置详解与渗透实战意义</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
+        
+          <h1 id="htaccess">
+<a class="header-anchor" href="#htaccess"></a>
+.htaccess
+</h1><p><strong>1. 改变文件扩展名的处理方式</strong></p>
+<p>apache</p>
+<pre tabindex="0"><code>AddType application/x-httpd-php .jpg .png .txt
+</code></pre><p>这就是你刚才漏洞利用的核心，告诉Apache把指定的后缀名当成PHP执行。这正是文件上传绕过的经典手法。</p>
+<p><strong>2. 指定特定文件为PHP</strong></p>
+<p>apache</p>
+<pre tabindex="0"><code>&lt;FilesMatch &#34;shell.jpg&#34;&gt;
+    SetHandler application/x-httpd-php
+&lt;/FilesMatch&gt;
+</code></pre><p>比 <code>AddType</code> 更精细，可以指定只有某个特定文件被解析为PHP，其他同后缀文件仍按原类型处理。</p>
+<hr>
+<h3 id="二目录级访问控制">
+<a class="header-anchor" href="#%e4%ba%8c%e7%9b%ae%e5%bd%95%e7%ba%a7%e8%ae%bf%e9%97%ae%e6%8e%a7%e5%88%b6"></a>
+二、目录级访问控制
+</h3><p><strong>3. 禁止/允许IP访问</strong></p>
+<p>apache</p>
+<pre tabindex="0"><code># 禁止特定IP
+Deny from 192.168.1.100
+
+# 只允许特定IP
+Allow from 10.0.0.1
+Deny from all
+</code></pre><p>可以保护后台管理目录，或者攻击者用来只让自己的IP访问上传的木马。</p>
+<p><strong>4. 密码保护目录</strong></p>
+<p>apache</p>
+<pre tabindex="0"><code>AuthType Basic
+AuthName &#34;Restricted Area&#34;
+AuthUserFile /path/to/.htpasswd
+Require valid-user
+</code></pre><p>给某个目录加上密码弹窗。</p>
+<hr>
+<h3 id="三url重写与301重定向">
+<a class="header-anchor" href="#%e4%b8%89url%e9%87%8d%e5%86%99%e4%b8%8e301%e9%87%8d%e5%ae%9a%e5%90%91"></a>
+三、URL重写与301重定向
+</h3><p><strong>5. 301/302重定向</strong></p>
+<p>apache</p>
+<pre tabindex="0"><code># 整个域名重定向
+Redirect 301 / https://www.新网站.com/
+
+# 单页重定向
+Redirect 302 /old.html /new.html
+</code></pre><p>这在你搭建博客时可能用过，比如强制HTTPS跳转。</p>
+<p><strong>6. URL重写</strong></p>
+<p>apache</p>
+        
+        <hr><p>本文2026-05-31首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-05-31</p>]]>
+      </description>
+      
+        <category>Web安全</category>
+      
+    </item>
+    
+    
+
+    <item>
       <title>源码泄露专题：Git / SVN / Hg 泄露原理与恢复利用</title>
       <link>https://Houchenhao.github.io/post/%E6%BA%90%E7%A0%81%E6%B3%84%E9%9C%B2%E4%B8%93%E9%A2%98-git-svn-hg/</link>
       <pubDate>Fri, 22 May 2026 08:05:00 &#43;0800</pubDate>
@@ -411,72 +477,6 @@ D = Delete  (删) → 删除数据
 <p><strong>存储：数据在硬盘上，是以扩展名为<code>.bson</code>的文件格式存在的。这是二进制格式，机器读写飞快，但你用记事本打开就会是一堆乱码。</strong></p>
         
         <hr><p>本文2026-04-28首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-04-28</p>]]>
-      </description>
-      
-        <category>Web安全</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>.htaccess 配置详解与渗透实战意义</title>
-      <link>https://Houchenhao.github.io/post/htaccess%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
-      <author>3405944767@qq.com (Houchenhao)</author>
-      <guid>https://Houchenhao.github.io/post/htaccess%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3/</guid>
-      <description>
-        <![CDATA[<h1>.htaccess 配置详解与渗透实战意义</h1><p>作者：Houchenhao（3405944767@qq.com）</p>
-        
-          <h1 id="htaccess">
-<a class="header-anchor" href="#htaccess"></a>
-.htaccess
-</h1><p><strong>1. 改变文件扩展名的处理方式</strong></p>
-<p>apache</p>
-<pre tabindex="0"><code>AddType application/x-httpd-php .jpg .png .txt
-</code></pre><p>这就是你刚才漏洞利用的核心，告诉Apache把指定的后缀名当成PHP执行。这正是文件上传绕过的经典手法。</p>
-<p><strong>2. 指定特定文件为PHP</strong></p>
-<p>apache</p>
-<pre tabindex="0"><code>&lt;FilesMatch &#34;shell.jpg&#34;&gt;
-    SetHandler application/x-httpd-php
-&lt;/FilesMatch&gt;
-</code></pre><p>比 <code>AddType</code> 更精细，可以指定只有某个特定文件被解析为PHP，其他同后缀文件仍按原类型处理。</p>
-<hr>
-<h3 id="二目录级访问控制">
-<a class="header-anchor" href="#%e4%ba%8c%e7%9b%ae%e5%bd%95%e7%ba%a7%e8%ae%bf%e9%97%ae%e6%8e%a7%e5%88%b6"></a>
-二、目录级访问控制
-</h3><p><strong>3. 禁止/允许IP访问</strong></p>
-<p>apache</p>
-<pre tabindex="0"><code># 禁止特定IP
-Deny from 192.168.1.100
-
-# 只允许特定IP
-Allow from 10.0.0.1
-Deny from all
-</code></pre><p>可以保护后台管理目录，或者攻击者用来只让自己的IP访问上传的木马。</p>
-<p><strong>4. 密码保护目录</strong></p>
-<p>apache</p>
-<pre tabindex="0"><code>AuthType Basic
-AuthName &#34;Restricted Area&#34;
-AuthUserFile /path/to/.htpasswd
-Require valid-user
-</code></pre><p>给某个目录加上密码弹窗。</p>
-<hr>
-<h3 id="三url重写与301重定向">
-<a class="header-anchor" href="#%e4%b8%89url%e9%87%8d%e5%86%99%e4%b8%8e301%e9%87%8d%e5%ae%9a%e5%90%91"></a>
-三、URL重写与301重定向
-</h3><p><strong>5. 301/302重定向</strong></p>
-<p>apache</p>
-<pre tabindex="0"><code># 整个域名重定向
-Redirect 301 / https://www.新网站.com/
-
-# 单页重定向
-Redirect 302 /old.html /new.html
-</code></pre><p>这在你搭建博客时可能用过，比如强制HTTPS跳转。</p>
-<p><strong>6. URL重写</strong></p>
-<p>apache</p>
-        
-        <hr><p>本文0001-01-01首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于0001-01-01</p>]]>
       </description>
       
         <category>Web安全</category>

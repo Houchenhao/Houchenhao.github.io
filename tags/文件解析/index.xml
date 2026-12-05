@@ -12,6 +12,8 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
+    <lastBuildDate>Sun, 31 May 2026 09:25:00 +0800</lastBuildDate>
+    
     
     <atom:link href="https://Houchenhao.github.io/tags/%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90/index.xml" rel="self" type="application/rss&#43;xml" />
     
@@ -22,7 +24,7 @@
     <item>
       <title>.htaccess 配置详解与渗透实战意义</title>
       <link>https://Houchenhao.github.io/post/htaccess%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <pubDate>Sun, 31 May 2026 09:25:00 &#43;0800</pubDate>
       <author>3405944767@qq.com (Houchenhao)</author>
       <guid>https://Houchenhao.github.io/post/htaccess%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3/</guid>
       <description>
@@ -76,7 +78,7 @@ Redirect 302 /old.html /new.html
 <p><strong>6. URL重写</strong></p>
 <p>apache</p>
         
-        <hr><p>本文0001-01-01首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于0001-01-01</p>]]>
+        <hr><p>本文2026-05-31首发于<a href='https://Houchenhao.github.io/'>我的个人博客</a>，最后修改于2026-05-31</p>]]>
       </description>
       
         <category>Web安全</category>
